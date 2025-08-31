@@ -20,14 +20,14 @@ from flask_socketio import SocketIO, emit
 from web3 import Web3
 from web3.middleware import geth_poa_middleware
 
-from epichain.config import CDCConfig
+from epichain.geographic_config import GeographicConfig
 
 class TransactionMonitor:
     """Monitors blockchain transactions for CDC addresses."""
     
     def __init__(self):
         """Initialize the transaction monitor."""
-        self.config = CDCConfig()
+        self.config = GeographicConfig()
         self.web3 = None
         self.monitoring = False
         self.monitor_thread = None
@@ -386,6 +386,9 @@ class TransactionMonitor:
             if not disease_type:
                 return
             
+            # Extract state information from disease_type
+            state_info = self._extract_state_info(disease_type)
+            
             # Get transaction details
             tx_hash = tx['hash'].hex()
             from_address = tx['from']
@@ -403,6 +406,7 @@ class TransactionMonitor:
                 'to': tx['to'],
                 'value_eth': float(value_eth),
                 'disease_type': disease_type,
+                'state_info': state_info,
                 'timestamp': datetime.fromtimestamp(block_timestamp).isoformat(),
                 'explorer_url': f"{self.config.explorer_url}/tx/{tx_hash}",
                 'decoded_data': decoded_data,
@@ -471,10 +475,96 @@ class TransactionMonitor:
     
     def _get_category_for_disease(self, disease_type: str) -> str:
         """Get category for a disease type."""
-        for category, diseases in self.config.categories.items():
-            if disease_type in diseases:
+        # Define categories for the geographic config
+        categories = {
+            'infectious_disease': ['covid_positive', 'covid_negative', 'flu_positive', 'strep_positive'],
+            'metabolic': ['a1c_high'],
+            'zombie': ['zombie_detected', 'zombie_bite', 'zombie_cure']
+        }
+        
+        # Extract base disease type (remove state prefix)
+        base_disease_type = disease_type
+        if '_' in disease_type and not disease_type.startswith(('covid_', 'flu_', 'strep_', 'a1c_', 'zombie_')):
+            # This is a state-prefixed disease type like 'california_covid_positive'
+            parts = disease_type.split('_')
+            if len(parts) >= 2:
+                base_disease_type = '_'.join(parts[1:])  # Remove state prefix
+        
+        for category, diseases in categories.items():
+            if base_disease_type in diseases:
                 return category
         return 'unknown'
+    
+    def _extract_state_info(self, disease_type: str) -> dict:
+        """Extract state/location information from disease type."""
+        state_info = {
+            'location': None,
+            'display_name': None,
+            'state_abbr': None,
+            'location_type': 'global'
+        }
+        
+        # Check if this is a state-specific disease type (e.g., alabama_covid_positive)
+        if '_' in disease_type:
+            parts = disease_type.split('_')
+            if len(parts) >= 2:
+                potential_state = parts[0]
+                
+                # List of US states (lowercase with underscores)
+                us_states = [
+                    'alabama', 'alaska', 'arizona', 'arkansas', 'california', 'colorado',
+                    'connecticut', 'delaware', 'florida', 'georgia', 'hawaii', 'idaho',
+                    'illinois', 'indiana', 'iowa', 'kansas', 'kentucky', 'louisiana',
+                    'maine', 'maryland', 'massachusetts', 'michigan', 'minnesota',
+                    'mississippi', 'missouri', 'montana', 'nebraska', 'nevada',
+                    'new_hampshire', 'new_jersey', 'new_mexico', 'new_york',
+                    'north_carolina', 'north_dakota', 'ohio', 'oklahoma', 'oregon',
+                    'pennsylvania', 'rhode_island', 'south_carolina', 'south_dakota',
+                    'tennessee', 'texas', 'utah', 'vermont', 'virginia', 'washington',
+                    'west_virginia', 'wisconsin', 'wyoming'
+                ]
+                
+                # Map state abbreviations
+                state_abbr_map = {
+                    'alabama': 'AL', 'alaska': 'AK', 'arizona': 'AZ', 'arkansas': 'AR',
+                    'california': 'CA', 'colorado': 'CO', 'connecticut': 'CT', 'delaware': 'DE',
+                    'florida': 'FL', 'georgia': 'GA', 'hawaii': 'HI', 'idaho': 'ID',
+                    'illinois': 'IL', 'indiana': 'IN', 'iowa': 'IA', 'kansas': 'KS',
+                    'kentucky': 'KY', 'louisiana': 'LA', 'maine': 'ME', 'maryland': 'MD',
+                    'massachusetts': 'MA', 'michigan': 'MI', 'minnesota': 'MN',
+                    'mississippi': 'MS', 'missouri': 'MO', 'montana': 'MT',
+                    'nebraska': 'NE', 'nevada': 'NV', 'new_hampshire': 'NH',
+                    'new_jersey': 'NJ', 'new_mexico': 'NM', 'new_york': 'NY',
+                    'north_carolina': 'NC', 'north_dakota': 'ND', 'ohio': 'OH',
+                    'oklahoma': 'OK', 'oregon': 'OR', 'pennsylvania': 'PA',
+                    'rhode_island': 'RI', 'south_carolina': 'SC', 'south_dakota': 'SD',
+                    'tennessee': 'TN', 'texas': 'TX', 'utah': 'UT', 'vermont': 'VT',
+                    'virginia': 'VA', 'washington': 'WA', 'west_virginia': 'WV',
+                    'wisconsin': 'WI', 'wyoming': 'WY'
+                }
+                
+                if potential_state in us_states:
+                    state_info.update({
+                        'location': potential_state,
+                        'display_name': potential_state.replace('_', ' ').title(),
+                        'state_abbr': state_abbr_map.get(potential_state, potential_state.upper()[:2]),
+                        'location_type': 'state'
+                    })
+                
+                # Check for international locations
+                international_countries = [
+                    'canada', 'mexico', 'united_kingdom', 'france', 'germany',
+                    'italy', 'spain', 'japan', 'south_korea', 'australia'
+                ]
+                
+                if potential_state in international_countries:
+                    state_info.update({
+                        'location': potential_state,
+                        'display_name': potential_state.replace('_', ' ').title(),
+                        'location_type': 'international'
+                    })
+        
+        return state_info
     
     def get_sparkline_data(self, disease_type: str) -> List[int]:
         """Get sparkline data for a disease type."""
@@ -526,9 +616,16 @@ def create_app():
     @app.route('/')
     def index():
         """Main dashboard page."""
+        # Create categories for template compatibility
+        categories = {
+            'infectious_disease': ['covid_positive', 'covid_negative', 'flu_positive', 'strep_positive'],
+            'metabolic': ['a1c_high'],
+            'zombie': ['zombie_detected', 'zombie_bite', 'zombie_cure']
+        }
+        
         return render_template('monitor.html', 
                              addresses=monitor.config.addresses,
-                             categories=monitor.config.categories,
+                             categories=categories,
                              network_name=monitor.config.network_name,
                              explorer_url=monitor.config.explorer_url)
     
@@ -630,6 +727,19 @@ def create_app():
         
         return jsonify(international_data)
     
+    @app.route('/api/addresses')
+    def get_addresses():
+        """Get all CDC addresses and configuration."""
+        try:
+            return jsonify({
+                'addresses': monitor.config.addresses,
+                'network': monitor.config.network_name,
+                'explorer': monitor.config.explorer_url,
+                'total_addresses': len(monitor.config.addresses)
+            })
+        except Exception as e:
+            return jsonify({'error': f'Failed to get addresses: {str(e)}'}), 500
+    
     @app.route('/api/refresh-blockchain')
     def refresh_blockchain_data():
         """Manually refresh blockchain historical data."""
@@ -668,13 +778,22 @@ def handle_test_transaction():
     """Handle test transaction from client."""
     print("🧪 Test transaction requested by client")
     
-    # Create a fake transaction for testing
+    # Create a fake transaction for testing with state info
+    disease_type = 'california_covid_positive'
+    state_info = {
+        'location': 'california',
+        'display_name': 'California',
+        'state_abbr': 'CA',
+        'location_type': 'state'
+    }
+    
     test_tx = {
         'hash': '0x1234567890abcdef1234567890abcdef1234567890abcdef1234567890abcdef',
         'from': '0xTestLab123456789012345678901234567890123456',
-        'to': monitor.config.addresses.get('covid_positive', '0x0000'),
-        'value_eth': 0.0001,
-        'disease_type': 'covid_positive',
+        'to': monitor.config.addresses.get(disease_type, '0x0000'),
+        'value_eth': 0.000001,
+        'disease_type': disease_type,
+        'state_info': state_info,
         'timestamp': datetime.now().isoformat(),
         'explorer_url': f"{monitor.config.explorer_url}/tx/0x1234567890abcdef",
         'decoded_data': {

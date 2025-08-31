@@ -13387,3 +13387,168 @@
 2025-08-31 13:57:49,392 - DEBUG - Response text: {"resourceType":"Parameters","parameter":[{"name":"return","valueReference":{"reference":"DiagnosticReport/ae67c289-d1e6-424d-93ab-83eaedb0f648","type":"DiagnosticReport"}}]}
 2025-08-31 13:57:49,392 - INFO - Full response: Status 201, Body: {"resourceType":"Parameters","parameter":[{"name":"return","valueReference":{"reference":"DiagnosticReport/ae67c289-d1e6-424d-93ab-83eaedb0f648","type":"DiagnosticReport"}}]}
 2025-08-31 13:57:49,392 - INFO - ✅ SUCCESS: Unknown for patient 4fef70fbe8f145d2b6e0258888a9bfe1 created with ID: unknown
+2025-08-31 15:37:56,493 - INFO - Starting COVID test population for patient cd00c381e91749898b2995381c8b13e9 - logging to covid_tests.log
+2025-08-31 15:37:56,717 - INFO - Automatically retrieved bearer token
+2025-08-31 15:37:56,717 - INFO - Posting Unknown lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 15:37:56,717 - INFO - Request payload: {
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "labReport",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "LAB",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/cd00c381e91749898b2995381c8b13e9",
+          "type": "Patient"
+        },
+        "presentedForm": [
+          {
+            "data": "Q09WSUQgVGVzdCBSZXBvcnQgLSBTQVJTLUNvVi0yIChDT1ZJRC0xOSkgQWcgW1ByZXNlbmNlXSBpbiBSZXNwaXJhdG9yeSBzcGVjaW1lbiBieSBSYXBpZCBpbW11bm9hc3NheQ==",
+            "contentType": "application/pdf"
+          }
+        ],
+        "effectiveDateTime": "2025-08-30T15:37:56.494+00:00",
+        "code": {
+          "coding": []
+        }
+      }
+    },
+    {
+      "name": "labTestCollection",
+      "part": [
+        {
+          "name": "labTest",
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "94558-4",
+                  "display": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory specimen by Rapid immunoassay"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-30T15:37:56.494+00:00",
+            "status": "final"
+          }
+        },
+        {
+          "name": "labValue",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "94558-4",
+                  "display": "SARS-CoV-2 (COVID-19) Ag [Presence] in Respiratory specimen by Rapid immunoassay"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-30T15:37:56.494+00:00",
+            "valueString": "Detected"
+          }
+        }
+      ]
+    }
+  ]
+}
+2025-08-31 15:37:56,717 - INFO - Request headers: {'Authorization': 'Bearer EygxUxLuI0QvYWKwFM73U5nmIOQvQQ', 'content-type': 'application/json'}
+2025-08-31 15:38:01,047 - INFO - Full response: Status 201, Body: {"resourceType":"Parameters","parameter":[{"name":"return","valueReference":{"reference":"DiagnosticReport/d3d0ecfd-9ba7-467c-94be-1558b4111856","type":"DiagnosticReport"}}]}
+2025-08-31 15:38:01,047 - INFO - ✅ SUCCESS: Unknown for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 15:38:01,215 - INFO - Automatically retrieved bearer token
+2025-08-31 15:38:01,215 - INFO - Posting Unknown lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 15:38:01,216 - INFO - Request payload: {
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "labReport",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "LAB",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/cd00c381e91749898b2995381c8b13e9",
+          "type": "Patient"
+        },
+        "presentedForm": [
+          {
+            "data": "Q09WSUQgVGVzdCBSZXBvcnQgLSBTQVJTLUNvVi0yIChDT1ZJRC0xOSkgUk5BIHBhbmVs",
+            "contentType": "application/pdf"
+          }
+        ],
+        "effectiveDateTime": "2025-08-30T21:37:56.494+00:00",
+        "code": {
+          "coding": []
+        }
+      }
+    },
+    {
+      "name": "labTestCollection",
+      "part": [
+        {
+          "name": "labTest",
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "94531-1",
+                  "display": "SARS-CoV-2 (COVID-19) RNA panel"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-30T21:37:56.494+00:00",
+            "status": "final"
+          }
+        },
+        {
+          "name": "labValue",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "94531-1",
+                  "display": "SARS-CoV-2 (COVID-19) RNA panel"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-30T21:37:56.494+00:00",
+            "valueString": "Detected"
+          }
+        }
+      ]
+    }
+  ]
+}
+2025-08-31 15:38:01,216 - INFO - Request headers: {'Authorization': 'Bearer dSj0zvrG98qWlXx3zxGwgkPFEXVMwi', 'content-type': 'application/json'}
+2025-08-31 15:38:05,615 - INFO - Full response: Status 201, Body: {"resourceType":"Parameters","parameter":[{"name":"return","valueReference":{"reference":"DiagnosticReport/a0126270-82ef-4dd3-8d1d-c6433b03bd05","type":"DiagnosticReport"}}]}
+2025-08-31 15:38:05,615 - INFO - ✅ SUCCESS: Unknown for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown

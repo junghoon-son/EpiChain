@@ -1,0 +1,42 @@
+{
+  "simulation_metadata": {
+    "start_time": "2025-08-31T14:15:19.144459",
+    "end_time": "2025-08-31T14:15:29.328556",
+    "total_days": 3,
+    "hotspots": [
+      "California",
+      "New_York"
+    ]
+  },
+  "final_stats": {
+    "covid": {
+      "total_cases": 0,
+      "by_state": {
+        "California": 0,
+        "Nevada": 0,
+        "Arizona": 0,
+        "Oregon": 0,
+        "Idaho": 0,
+        "Washington": 0,
+        "Utah": 0,
+        "Colorado": 0
+      }
+    },
+    "zombie": {
+      "total_cases": 0,
+      "by_state": {
+        "New_York": 0,
+        "Massachusetts": 0,
+        "Vermont": 0,
+        "Rhode_Island": 0,
+        "Connecticut": 0,
+        "New_Jersey": 0,
+        "Pennsylvania": 0,
+        "New_Hampshire": 0,
+        "Delaware": 0,
+        "Maryland": 0,
+        "West_Virginia": 0,
+        "Ohio": 0
+      }
+    },
+    "simulation_start": 

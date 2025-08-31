@@ -143,10 +143,10 @@ def receive_covid_report():
         except Exception as e:
             print(f"⚠️ Could not estimate cost: {e}")
         
-        # Send blockchain transaction
+        # Send blockchain transaction with minimal value
         tx_hash = reporter.send_report(
             disease_type=actual_disease_type,
-            value_eth=0.0001,  # Small amount to represent the report
+            value_eth=0.000001,  # Ultra-minimal amount (1 μETH) to minimize cost
             data=hex_data
         )
         
@@ -192,7 +192,6 @@ def get_cdc_addresses():
     
     return jsonify({
         'addresses': config.addresses,
-        'categories': config.categories,
         'network': config.network_name,
         'explorer': config.explorer_url
     })

@@ -1,0 +1,49 @@
+2025-08-31 14:10:11,853 - INFO - 
+📅 === SIMULATION DAY 0 ===
+2025-08-31 14:10:11,853 - ERROR - Simulation failed
+Traceback (most recent call last):
+  File "/Users/jung/PersonalProjects/EpiChain/outbreak_simulation_standalone.py", line 436, in main
+    day_results = simulation.run_simulation_day(day, bearer_token)
+  File "/Users/jung/PersonalProjects/EpiChain/outbreak_simulation_standalone.py", line 317, in run_simulation_day
+    if state not in [x[0] for x in day_results['zombie_infections']]:
+  File "/Users/jung/PersonalProjects/EpiChain/outbreak_simulation_standalone.py", line 317, in <listcomp>
+    if state not in [x[0] for x in day_results['zombie_infections']]:
+KeyError: 0
+2025-08-31 14:10:30,951 - INFO - 
+📅 === SIMULATION DAY 0 ===
+2025-08-31 14:10:30,951 - INFO - 🦠 COVID: 3 infections, 1 new states
+2025-08-31 14:10:30,951 - INFO - 🧟 ZOMBIE: 11 infections, 2 new states
+2025-08-31 14:10:30,951 - INFO - 📊 Total infected states - COVID: 1, ZOMBIE: 2
+2025-08-31 14:10:31,957 - INFO - 
+📅 === SIMULATION DAY 1 ===
+2025-08-31 14:10:31,957 - INFO - 🦠 COVID spread from California to Nevada (Day 1)
+2025-08-31 14:10:31,957 - INFO - 🦠 COVID spread from California to Arizona (Day 1)
+2025-08-31 14:10:31,957 - INFO - 🦠 COVID spread from California to Oregon (Day 1)
+2025-08-31 14:10:31,957 - INFO - 🦠 ZOMBIE spread from Massachusetts to Connecticut (Day 1)
+2025-08-31 14:10:31,957 - INFO - 🦠 ZOMBIE spread from New_York to Vermont (Day 1)
+2025-08-31 14:10:31,957 - INFO - 🦠 ZOMBIE spread from New_York to New_Jersey (Day 1)
+2025-08-31 14:10:31,957 - INFO - 🦠 ZOMBIE spread from New_York to Pennsylvania (Day 1)
+2025-08-31 14:10:31,957 - INFO - 🦠 COVID: 12 infections, 4 new states
+2025-08-31 14:10:31,957 - INFO - 🧟 ZOMBIE: 13 infections, 6 new states
+2025-08-31 14:10:31,957 - INFO - 📊 Total infected states - COVID: 4, ZOMBIE: 6
+2025-08-31 14:10:32,963 - INFO - 
+📅 === SIMULATION DAY 2 ===
+2025-08-31 14:10:32,963 - INFO - 🦠 COVID spread from Arizona to Utah (Day 2)
+2025-08-31 14:10:32,963 - INFO - 🦠 COVID spread from Oregon to Idaho (Day 2)
+2025-08-31 14:10:32,964 - WARNING - No patients found for state Idaho
+2025-08-31 14:10:32,965 - INFO - 🦠 ZOMBIE spread from Massachusetts to New_Hampshire (Day 2)
+2025-08-31 14:10:32,965 - INFO - 🦠 ZOMBIE spread from Massachusetts to Rhode_Island (Day 2)
+2025-08-31 14:10:32,965 - INFO - 🦠 ZOMBIE spread from Pennsylvania to West_Virginia (Day 2)
+2025-08-31 14:10:32,965 - INFO - 🦠 ZOMBIE spread from New_Jersey to Delaware (Day 2)
+2025-08-31 14:10:32,966 - WARNING - No patients found for state New_Hampshire
+2025-08-31 14:10:32,966 - WARNING - No patients found for state Rhode_Island
+2025-08-31 14:10:32,966 - WARNING - No patients found for state West_Virginia
+2025-08-31 14:10:32,966 - WARNING - No patients found for state Delaware
+2025-08-31 14:10:32,966 - INFO - 🦠 COVID: 14 infections, 6 new states
+2025-08-31 14:10:32,966 - INFO - 🧟 ZOMBIE: 21 infections, 10 new states
+2025-08-31 14:10:32,966 - INFO - 📊 Total infected states - COVID: 6, ZOMBIE: 10
+2025-08-31 14:13:10,850 - INFO - 
+📅 === SIMULATION DAY 0 ===
+2025-08-31 14:13:10,851 - INFO - 🦠 COVID: 4 infections, 1 new states
+2025-08-31 14:13:10,851 - INFO - 🧟 ZOMBIE: 5 infections, 2 new states
+2025-08-31 14:13:10,851 - INFO - 📊 Total infected states - COVID: 1, ZOMBIE: 2

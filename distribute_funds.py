@@ -56,13 +56,14 @@ class FundDistributor:
             # Get current gas price
             gas_price = self.web3.eth.gas_price
             
-            # Prepare transaction
+            # Prepare transaction with proper nonce to avoid "nonce too low" errors
+            nonce = self.web3.eth.get_transaction_count(self.wallet.address, 'pending')
             transaction = {
                 'to': to_address,
                 'value': self.web3.to_wei(amount_eth, 'ether'),
                 'gas': 21000,  # Standard gas limit for simple transfer
                 'gasPrice': gas_price,
-                'nonce': self.web3.eth.get_transaction_count(self.wallet.address),
+                'nonce': nonce,
                 'chainId': self.config.chain_id
             }
             

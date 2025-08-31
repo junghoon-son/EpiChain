@@ -87,7 +87,7 @@
             font-weight: 600;
         }
 
-        .category-infectious .category-header { background: #dc3545; }
+        .category-infectious-disease .category-header { background: #dc3545; }
         .category-metabolic .category-header { background: #28a745; }
         .category-zombie .category-header { background: #6f42c1; }
 
@@ -140,6 +140,8 @@
             background: #f8d7da;
             border-color: #f5c6cb;
             padding: 12px;
+            margin-top: 20px; /* Add spacing between COVID and Zombie sections */
+            margin-bottom: 20px; /* Add spacing between Zombie and Flu sections */
         }
 
         @keyframes pulse {
@@ -171,6 +173,23 @@
             padding: 4px 6px;
             border-radius: 2px;
             border: 1px solid #e9ecef;
+            display: none; /* Hide addresses by default */
+        }
+        
+        .address.show {
+            display: block;
+        }
+        
+        .address-toggle {
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.7em;
+            margin-bottom: 6px;
+        }
+        
+        .address-toggle:hover {
+            color: #0056b3;
         }
 
         .covid-stats {
@@ -206,6 +225,55 @@
             font-size: 0.75em;
             color: #6c757d;
             margin-left: 3px;
+        }
+
+        .zombie-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .zombie-total {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .zombie-breakdown {
+            display: flex;
+            gap: 12px;
+            font-size: 0.8em;
+        }
+
+        .zombie-detected {
+            color: #6f42c1;
+            font-weight: 600;
+        }
+
+        .zombie-detected strong {
+            font-weight: 700;
+            color: #5a2d91;
+        }
+
+        .zombie-bite {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .zombie-bite strong {
+            font-weight: 700;
+            color: #b02a37;
+        }
+
+        .zombie-cure {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .zombie-cure strong {
+            font-weight: 700;
+            color: #1e7e34;
         }
 
         .sparkline-container {
@@ -277,30 +345,31 @@
         }
 
         .controls {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            z-index: 1000;
+            text-align: center;
+            margin-bottom: 20px;
         }
 
         .btn {
             background: #007bff;
             border: 1px solid #007bff;
             color: white;
-            padding: 6px 12px;
-            border-radius: 3px;
+            padding: 8px 16px;
+            border-radius: 4px;
             cursor: pointer;
             font-family: inherit;
-            font-size: 0.8em;
+            font-size: 0.9em;
             transition: all 0.3s ease;
-            margin-left: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         .btn:hover {
             background: #0056b3;
             border-color: #0056b3;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transform: translateY(-1px);
         }
+
+
 
         .status {
             position: fixed;
@@ -341,7 +410,7 @@
         }
 
         .transaction-item {
-            padding: 6px;
+            padding: 8px;
             border-bottom: 1px solid #dee2e6;
             margin-bottom: 6px;
             animation: slideIn 0.5s ease-out;
@@ -353,6 +422,59 @@
         .transaction-item:last-child {
             border-bottom: none;
             margin-bottom: 0;
+        }
+        
+        .tx-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+        
+        .tx-state {
+            font-weight: 600;
+            color: #007bff;
+            font-size: 0.9em;
+        }
+        
+        .tx-increment {
+            background: #28a745;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.7em;
+            font-weight: 600;
+        }
+        
+        .tx-disease-type {
+            font-size: 0.75em;
+            color: #495057;
+            text-transform: capitalize;
+            margin-bottom: 2px;
+        }
+        
+        .tx-details {
+            display: none;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px solid #dee2e6;
+            font-size: 0.7em;
+            color: #6c757d;
+        }
+        
+        .tx-details.show {
+            display: block;
+        }
+        
+        .tx-toggle {
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.7em;
+        }
+        
+        .tx-toggle:hover {
+            color: #0056b3;
         }
 
         @keyframes slideIn {
@@ -403,11 +525,7 @@
                 padding: 8px;
             }
 
-            .controls {
-                position: static;
-                margin-bottom: 15px;
-                text-align: center;
-            }
+
 
             .transaction-feed {
                 position: static;
@@ -440,9 +558,10 @@
     </div>
 
     <div class="controls">
-        <button class="btn" onclick="testTransaction()">Test Transaction</button>
-        <button class="btn" onclick="toggleFeed()">Toggle Feed</button>
+        <button class="btn" onclick="toggleFeed()">🔄 Toggle Live Feed</button>
     </div>
+
+
 
     <div class="stats">
         <div class="stat-card">
@@ -451,7 +570,7 @@
         </div>
         <div class="stat-card">
             <div class="stat-value" id="total-transactions">0</div>
-            <div class="stat-label">Total Transactions</div>
+            <div class="stat-label">Total Reports</div>
         </div>
         <div class="stat-card">
             <div class="stat-value" id="active-diseases">0</div>
@@ -460,7 +579,7 @@
     </div>
 
     <div class="transaction-feed" id="transaction-feed">
-        <h3>🔴 Live Transaction Feed</h3>
+        <h3>🔴 Live Feed</h3>
         <div id="feed-content"></div>
     </div>
 
@@ -547,13 +666,26 @@
                     {% if disease_type in addresses and not disease_type.startswith('covid_') and not disease_type.startswith('zombie_') %}
                     <div class="disease-item" id="card-{{ disease_type }}">
                         <div class="disease-emphasis">
-                            {% if 'flu' in disease_type %}🤧 Flu
-                            {% elif 'strep' in disease_type %}🦠 Strep Throat
-                            {% elif 'a1c' in disease_type %}📊 A1C High
-                            {% else %}{{ disease_type.replace('_', ' ').title() }}
+                            {% set display_name = disease_type %}
+                            {% if '_' in disease_type and not disease_type.startswith(('covid_', 'flu_', 'strep_', 'a1c_', 'zombie_')) %}
+                                {% set parts = disease_type.split('_') %}
+                                {% set state_name = parts[0].replace('_', ' ').title() %}
+                                {% set base_disease = '_'.join(parts[1:]) %}
+                                {% if 'flu' in base_disease %}{{ state_name }} 🤧 Flu
+                                {% elif 'strep' in base_disease %}{{ state_name }} 🦠 Strep Throat
+                                {% elif 'a1c' in base_disease %}{{ state_name }} 📊 A1C High
+                                {% else %}{{ state_name }} {{ base_disease.replace('_', ' ').title() }}
+                                {% endif %}
+                            {% else %}
+                                {% if 'flu' in disease_type %}🤧 Flu
+                                {% elif 'strep' in disease_type %}🦠 Strep Throat
+                                {% elif 'a1c' in disease_type %}📊 A1C High
+                                {% else %}{{ disease_type.replace('_', ' ').title() }}
+                                {% endif %}
                             {% endif %}
                         </div>
-                        <div class="address">{{ addresses[disease_type] }}</div>
+                        <div class="address-toggle" onclick="toggleAddress('{{ disease_type }}')">Show Address</div>
+                        <div class="address" id="addr-{{ disease_type }}">{{ addresses[disease_type] }}</div>
                         
                         <div class="sparkline-container">
                             <div class="sparkline" id="sparkline-{{ disease_type }}">
@@ -568,7 +700,7 @@
                             <div class="sparkline-label">Last 30 Minutes (Demo)</div>
                         </div>
                         
-                        <div class="transaction-count" id="count-{{ disease_type }}">0 transactions</div>
+                        <div class="transaction-count" id="count-{{ disease_type }}">0 reports</div>
                         <div class="last-activity" id="activity-{{ disease_type }}">No recent activity</div>
                     </div>
                     {% endif %}
@@ -696,7 +828,7 @@
         function updateTransactionCount(diseaseType, count) {
             const countEl = document.getElementById(`count-${diseaseType}`);
             if (countEl) {
-                countEl.textContent = `${count} transaction${count !== 1 ? 's' : ''}`;
+                countEl.textContent = `${count} report${count !== 1 ? 's' : ''}`;
             }
         }
 
@@ -744,11 +876,41 @@
             const timestamp = new Date(data.timestamp).toLocaleTimeString();
             const shortHash = data.hash.substring(0, 10) + '...';
             
+            // Format disease type for display
+            let diseaseDisplay = data.disease_type.replace('_', ' ');
+            let stateDisplay = 'Global';
+            
+            // Extract state information if available
+            if (data.state_info && data.state_info.location_type !== 'global') {
+                stateDisplay = data.state_info.display_name;
+                if (data.state_info.state_abbr) {
+                    stateDisplay += ` (${data.state_info.state_abbr})`;
+                }
+                
+                // Format disease type without state prefix
+                const parts = data.disease_type.split('_');
+                if (parts.length > 1) {
+                    diseaseDisplay = parts.slice(1).join(' ').replace('_', ' ');
+                }
+            }
+            
+            // Generate unique ID for this transaction
+            const txId = `tx-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+            
             item.innerHTML = `
-                <div class="tx-disease">${data.disease_type.replace('_', ' ')}</div>
-                <div class="tx-value">${data.value_eth} ETH</div>
-                <div class="tx-hash">${shortHash}</div>
-                <div style="font-size: 0.7em; opacity: 0.6;">${timestamp}</div>
+                <div class="tx-header">
+                    <div class="tx-state">${stateDisplay}</div>
+                    <div class="tx-increment">+1</div>
+                </div>
+                <div class="tx-disease-type">${diseaseDisplay}</div>
+                <div class="tx-toggle" onclick="toggleTransactionDetails('${txId}')">Show Details</div>
+                <div class="tx-details" id="details-${txId}">
+                    <div><strong>Hash:</strong> ${shortHash}</div>
+                    <div><strong>Value:</strong> ${data.value_eth} ETH</div>
+                    <div><strong>Address:</strong> ${data.to ? data.to.substring(0, 20) + '...' : 'N/A'}</div>
+                    <div><strong>Time:</strong> ${timestamp}</div>
+                    ${data.decoded_data ? `<div><strong>Data:</strong> ${JSON.stringify(data.decoded_data, null, 2)}</div>` : ''}
+                </div>
             `;
             
             feedContent.insertBefore(item, feedContent.firstChild);
@@ -756,6 +918,19 @@
             // Keep only last 10 transactions
             while (feedContent.children.length > 10) {
                 feedContent.removeChild(feedContent.lastChild);
+            }
+        }
+        
+        function toggleTransactionDetails(txId) {
+            const details = document.getElementById(`details-${txId}`);
+            const toggle = details.previousElementSibling;
+            
+            if (details.classList.contains('show')) {
+                details.classList.remove('show');
+                toggle.textContent = 'Show Details';
+            } else {
+                details.classList.add('show');
+                toggle.textContent = 'Hide Details';
             }
         }
 
@@ -772,17 +947,17 @@
         function updateZombieStats() {
             const total = zombieDetected + zombieBite + zombieCure;
             
-            document.getElementById('zombie-total').textContent = `${total} Total Reports`;
-            document.getElementById('zombie-detected-count').textContent = `${zombieDetected} Detected`;
+            document.getElementById('zombie-total').innerHTML = `<strong>${total}</strong> Total Reports`;
+            document.getElementById('zombie-detected-count').innerHTML = `<strong>${zombieDetected}</strong> Detected`;
             
             const zombieBiteEl = document.getElementById('zombie-bite-count');
             if (zombieBiteEl) {
-                zombieBiteEl.textContent = `${zombieBite} Bites`;
+                zombieBiteEl.innerHTML = `<strong>${zombieBite}</strong> Bites`;
             }
             
             const zombieCureEl = document.getElementById('zombie-cure-count');
             if (zombieCureEl) {
-                zombieCureEl.textContent = `${zombieCure} Cures`;
+                zombieCureEl.innerHTML = `<strong>${zombieCure}</strong> Cures`;
             }
         }
 
@@ -797,16 +972,22 @@
                 .then(data => {
                     console.log('📊 Historical data:', data);
                     
-                    // Get historical COVID data and sum up the counts
-                    const covidPositiveData = data['covid_positive'] || [];
-                    const covidNegativeData = data['covid_negative'] || [];
+                    // Sum up COVID data from all states and global
+                    let totalPositive = 0;
+                    let totalNegative = 0;
                     
-                    console.log('🦠 COVID positive data:', covidPositiveData);
-                    console.log('🦠 COVID negative data:', covidNegativeData);
+                    Object.keys(data).forEach(diseaseType => {
+                        if (diseaseType.includes('covid_positive')) {
+                            const counts = data[diseaseType] || [];
+                            totalPositive += counts.reduce((sum, count) => sum + count, 0);
+                        } else if (diseaseType.includes('covid_negative')) {
+                            const counts = data[diseaseType] || [];
+                            totalNegative += counts.reduce((sum, count) => sum + count, 0);
+                        }
+                    });
                     
-                    // Sum up all historical data
-                    covidPositive = covidPositiveData.reduce((sum, count) => sum + count, 0);
-                    covidNegative = covidNegativeData.reduce((sum, count) => sum + count, 0);
+                    covidPositive = totalPositive;
+                    covidNegative = totalNegative;
                     
                     console.log(`📈 Calculated totals: ${covidPositive} positive, ${covidNegative} negative`);
                     
@@ -831,19 +1012,27 @@
                 .then(data => {
                     console.log('🧟 Zombie historical data:', data);
                     
-                    // Get historical zombie data and sum up the counts
-                    const zombieDetectedData = data['zombie_detected'] || [];
-                    const zombieBiteData = data['zombie_bite'] || [];
-                    const zombieCureData = data['zombie_cure'] || [];
+                    // Sum up zombie data from all states and global
+                    let totalDetected = 0;
+                    let totalBites = 0;
+                    let totalCures = 0;
                     
-                    console.log('🧟 Zombie detected data:', zombieDetectedData);
-                    console.log('🧟 Zombie bite data:', zombieBiteData);
-                    console.log('🧟 Zombie cure data:', zombieCureData);
+                    Object.keys(data).forEach(diseaseType => {
+                        if (diseaseType.includes('zombie_detected')) {
+                            const counts = data[diseaseType] || [];
+                            totalDetected += counts.reduce((sum, count) => sum + count, 0);
+                        } else if (diseaseType.includes('zombie_bite')) {
+                            const counts = data[diseaseType] || [];
+                            totalBites += counts.reduce((sum, count) => sum + count, 0);
+                        } else if (diseaseType.includes('zombie_cure')) {
+                            const counts = data[diseaseType] || [];
+                            totalCures += counts.reduce((sum, count) => sum + count, 0);
+                        }
+                    });
                     
-                    // Sum up all historical data
-                    zombieDetected = zombieDetectedData.reduce((sum, count) => sum + count, 0);
-                    zombieBite = zombieBiteData.reduce((sum, count) => sum + count, 0);
-                    zombieCure = zombieCureData.reduce((sum, count) => sum + count, 0);
+                    zombieDetected = totalDetected;
+                    zombieBite = totalBites;
+                    zombieCure = totalCures;
                     
                     console.log(`🧟 Calculated totals: ${zombieDetected} detected, ${zombieBite} bites, ${zombieCure} cures`);
                     
@@ -862,14 +1051,30 @@
             document.getElementById('active-diseases').textContent = activeDiseases.size;
         }
 
-        function testTransaction() {
-            console.log('Sending test transaction request');
-            socket.emit('test_transaction');
-        }
-
         function toggleFeed() {
             const feed = document.getElementById('transaction-feed');
-            feed.style.display = feed.style.display === 'none' ? 'block' : 'none';
+            const button = event.target;
+            
+            if (feed.style.display === 'none') {
+                feed.style.display = 'block';
+                button.innerHTML = '🔄 Hide Live Feed';
+            } else {
+                feed.style.display = 'none';
+                button.innerHTML = '🔄 Show Live Feed';
+            }
+        }
+        
+        function toggleAddress(diseaseType) {
+            const address = document.getElementById(`addr-${diseaseType}`);
+            const toggle = address.previousElementSibling;
+            
+            if (address.classList.contains('show')) {
+                address.classList.remove('show');
+                toggle.textContent = 'Show Address';
+            } else {
+                address.classList.add('show');
+                toggle.textContent = 'Hide Address';
+            }
         }
 
         // Load sparkline data
@@ -1061,14 +1266,67 @@
             }
         }, 30000);
 
+        // Load all historical data for statistics
+        function loadAllHistoricalStats() {
+            fetch('/api/historical')
+                .then(response => response.json())
+                .then(data => {
+                    console.log('📊 Loading all historical data for stats...');
+                    
+                    // Calculate totals from all disease types
+                    let allTransactions = 0;
+                    const activeDiseaseCategories = new Set();
+                    
+                    Object.keys(data).forEach(diseaseType => {
+                        const counts = data[diseaseType] || [];
+                        const total = counts.reduce((sum, count) => sum + count, 0);
+                        allTransactions += total;
+                        
+                        if (total > 0) {
+                            // Categorize by actual disease type, not state
+                            if (diseaseType.includes('covid')) {
+                                activeDiseaseCategories.add('COVID-19');
+                            } else if (diseaseType.includes('zombie')) {
+                                activeDiseaseCategories.add('Zombie');
+                            } else if (diseaseType.includes('flu')) {
+                                activeDiseaseCategories.add('Flu');
+                            } else if (diseaseType.includes('strep')) {
+                                activeDiseaseCategories.add('Strep Throat');
+                            } else if (diseaseType.includes('a1c')) {
+                                activeDiseaseCategories.add('A1C High');
+                            }
+                        }
+                        
+                        // Store individual counts for specific tracking
+                        transactionCounts[diseaseType] = total;
+                    });
+                    
+                    totalTransactions = allTransactions;
+                    activeDiseases = activeDiseaseCategories;
+                    
+                    console.log(`📈 Total transactions: ${totalTransactions}`);
+                    console.log(`🦠 Active disease categories: ${Array.from(activeDiseases).join(', ')}`);
+                    
+                    // Update the statistics display
+                    updateStats();
+                })
+                .catch(error => {
+                    console.error('❌ Error loading historical stats:', error);
+                });
+        }
+
         // Initialize on page load
         document.addEventListener('DOMContentLoaded', function() {
             loadInitialCovidCounts();  // Load COVID counts first
             loadInitialZombieCounts();  // Load zombie counts
             loadAllSparklines();
+            loadAllHistoricalStats();  // Load all stats
             
-            // Refresh sparklines every 5 minutes
-            setInterval(loadAllSparklines, 5 * 60 * 1000);
+            // Refresh sparklines and stats every 5 minutes
+            setInterval(() => {
+                loadAllSparklines();
+                loadAllHistoricalStats();
+            }, 5 * 60 * 1000);
         });
     </script>
 </body>
