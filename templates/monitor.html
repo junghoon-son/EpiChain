@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EpiChain Monitor</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.4;
+            padding: 15px;
+            min-height: 100vh;
+            font-size: 14px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #dee2e6;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+            color: #007bff;
+            font-weight: 600;
+        }
+
+        .header .network-info {
+            font-size: 0.8em;
+            color: #666;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .stat-value {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 2px;
+            color: #007bff;
+        }
+
+        .stat-label {
+            font-size: 0.75em;
+            color: #666;
+        }
+
+        .category-section {
+            margin-bottom: 20px;
+            background: white;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .category-header {
+            font-size: 1em;
+            margin: 0;
+            padding: 10px 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: white;
+            font-weight: 600;
+        }
+
+        .category-infectious .category-header { background: #dc3545; }
+        .category-metabolic .category-header { background: #28a745; }
+        .category-zombie .category-header { background: #6f42c1; }
+
+        .category-content {
+            padding: 12px;
+        }
+
+        .category-description {
+            font-size: 0.8em;
+            color: #6c757d;
+            margin-bottom: 10px;
+            font-style: italic;
+        }
+
+        .disease-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 8px;
+        }
+
+        .disease-item {
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            background: #f8f9fa;
+        }
+
+        .disease-item:hover {
+            border-color: #007bff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .disease-item.new-transaction {
+            animation: pulse 2s ease-in-out;
+            border-color: #007bff;
+            box-shadow: 0 0 15px rgba(0, 123, 255, 0.3);
+        }
+
+        .covid-combined {
+            grid-column: 1 / -1;
+            background: #fff3cd;
+            border-color: #ffeaa7;
+            padding: 12px;
+        }
+
+        .zombie-combined {
+            grid-column: 1 / -1;
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            padding: 12px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .disease-name {
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #495057;
+        }
+
+        .disease-emphasis {
+            font-size: 1em;
+            font-weight: 600;
+            color: #007bff;
+            margin-bottom: 6px;
+        }
+
+        .address {
+            font-size: 0.7em;
+            color: #6c757d;
+            margin-bottom: 6px;
+            word-break: break-all;
+            overflow-wrap: break-word;
+            background: white;
+            padding: 4px 6px;
+            border-radius: 2px;
+            border: 1px solid #e9ecef;
+        }
+
+        .covid-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .covid-total {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .covid-breakdown {
+            display: flex;
+            gap: 10px;
+            font-size: 0.8em;
+        }
+
+        .covid-positive {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .covid-negative {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .covid-percentage {
+            font-size: 0.75em;
+            color: #6c757d;
+            margin-left: 3px;
+        }
+
+        .sparkline-container {
+            margin: 10px 0 15px 0;
+            height: 30px;
+            position: relative;
+        }
+
+        .sparkline {
+            display: flex;
+            align-items: end;
+            height: 100%;
+            gap: 2px;
+            padding: 5px 0;
+        }
+
+        .sparkline-bar {
+            flex: 1;
+            background: linear-gradient(to top, #007bff, #0056b3);
+            min-height: 2px;
+            border-radius: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .sparkline-bar:hover {
+            background: linear-gradient(to top, #0056b3, #007bff);
+            transform: scaleY(1.1);
+        }
+
+        .sparkline-bar::after {
+            content: attr(data-value);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.7em;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .sparkline-bar:hover::after {
+            opacity: 1;
+        }
+
+        .sparkline-label {
+            font-size: 0.7em;
+            color: #6c757d;
+            margin-top: 5px;
+            margin-bottom: 8px;
+        }
+
+        .transaction-count {
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #495057;
+        }
+
+        .last-activity {
+            font-size: 0.7em;
+            color: #6c757d;
+        }
+
+        .controls {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            z-index: 1000;
+        }
+
+        .btn {
+            background: #007bff;
+            border: 1px solid #007bff;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.8em;
+            transition: all 0.3s ease;
+            margin-left: 5px;
+        }
+
+        .btn:hover {
+            background: #0056b3;
+            border-color: #0056b3;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .status {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 3px;
+            padding: 6px 10px;
+            font-size: 0.75em;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .status.connected {
+            border-color: #28a745;
+            color: #28a745;
+        }
+
+        .status.disconnected {
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+
+        .transaction-feed {
+            position: fixed;
+            top: 60px;
+            right: 15px;
+            width: 280px;
+            max-height: 350px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            z-index: 999;
+            display: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .transaction-item {
+            padding: 6px;
+            border-bottom: 1px solid #dee2e6;
+            margin-bottom: 6px;
+            animation: slideIn 0.5s ease-out;
+            background: #f8f9fa;
+            border-radius: 3px;
+            font-size: 0.8em;
+        }
+
+        .transaction-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .tx-hash {
+            font-size: 0.7em;
+            color: #6c757d;
+            word-break: break-all;
+        }
+
+        .tx-disease {
+            font-weight: 600;
+            color: #007bff;
+            text-transform: uppercase;
+            font-size: 0.8em;
+        }
+
+        .tx-value {
+            font-size: 0.75em;
+            color: #495057;
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            body {
+                padding: 8px;
+                font-size: 13px;
+            }
+
+            .header h1 {
+                font-size: 1.5em;
+            }
+
+            .disease-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .disease-item {
+                padding: 8px;
+            }
+
+            .controls {
+                position: static;
+                margin-bottom: 15px;
+                text-align: center;
+            }
+
+            .transaction-feed {
+                position: static;
+                width: 100%;
+                margin-bottom: 15px;
+                display: block;
+            }
+
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 8px;
+            }
+        }
+
+        /* Ensure text doesn't overflow */
+        .address, .tx-hash {
+            word-break: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🔬 EpiChain Monitor</h1>
+        <div class="network-info">
+            Network: {{ network_name }} | Explorer: <a href="{{ explorer_url }}" target="_blank" style="color: #007bff;">{{ explorer_url }}</a>
+            | <a href="/map" style="color: #007bff; text-decoration: none;">🗺️ Geographic View</a>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="btn" onclick="testTransaction()">Test Transaction</button>
+        <button class="btn" onclick="toggleFeed()">Toggle Feed</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-value" id="total-addresses">{{ addresses|length }}</div>
+            <div class="stat-label">CDC Addresses</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="total-transactions">0</div>
+            <div class="stat-label">Total Transactions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value" id="active-diseases">0</div>
+            <div class="stat-label">Active Diseases</div>
+        </div>
+    </div>
+
+    <div class="transaction-feed" id="transaction-feed">
+        <h3>🔴 Live Transaction Feed</h3>
+        <div id="feed-content"></div>
+    </div>
+
+    {% for category, disease_list in categories.items() %}
+    <div class="category-section category-{{ category.replace('_', '-') }}">
+        <div class="category-header">
+            {{ category.replace('_', ' ').title() }}
+        </div>
+        <div class="category-content">
+            <div class="category-description">
+                {% if category == 'infectious_disease' %}
+                    Monitoring infectious disease reports including COVID-19, zombie outbreaks, flu, and strep throat
+                {% elif category == 'metabolic' %}
+                    Tracking metabolic health indicators like A1C levels
+                {% elif category == 'zombie' %}
+                    Experimental disease monitoring for research purposes
+                {% endif %}
+            </div>
+            
+            {% if category == 'infectious_disease' %}
+                <!-- Special COVID combined view -->
+                {% set covid_positive = addresses.get('covid_positive') %}
+                {% set covid_negative = addresses.get('covid_negative') %}
+                {% if covid_positive and covid_negative %}
+                <div class="disease-item covid-combined" id="card-covid-combined">
+                    <div class="disease-emphasis">🦠 COVID-19 Testing</div>
+                    <div class="covid-stats">
+                        <div class="covid-total" id="covid-total">0 Total Tests</div>
+                        <div class="covid-breakdown">
+                            <span class="covid-positive" id="covid-positive-count">0 Positive</span>
+                            <span class="covid-negative" id="covid-negative-count">0 Negative</span>
+                        </div>
+                    </div>
+                    <div class="sparkline-container">
+                        <div class="sparkline" id="sparkline-covid-combined">
+                            <!-- Combined COVID sparkline -->
+                        </div>
+                        <div class="sparkline-label">Combined COVID Tests - Last 4 Hours</div>
+                    </div>
+                    <div class="sparkline-container">
+                        <div class="sparkline" id="sparkline-covid-combined-minutes">
+                            <!-- Combined COVID 30-minute sparkline -->
+                        </div>
+                        <div class="sparkline-label">Last 30 Minutes (Demo)</div>
+                    </div>
+                    <div class="last-activity" id="activity-covid-combined">No recent activity</div>
+                </div>
+                {% endif %}
+                
+                <!-- Special Zombie combined view -->
+                {% set zombie_detected = addresses.get('zombie_detected') %}
+                {% set zombie_bite = addresses.get('zombie_bite') %}
+                {% set zombie_cure = addresses.get('zombie_cure') %}
+                {% if zombie_detected %}
+                <div class="disease-item zombie-combined" id="card-zombie-combined">
+                    <div class="disease-emphasis">🧟 Zombie Outbreak Monitoring</div>
+                    <div class="zombie-stats">
+                        <div class="zombie-total" id="zombie-total">0 Total Reports</div>
+                        <div class="zombie-breakdown">
+                            <span class="zombie-detected" id="zombie-detected-count">0 Detected</span>
+                            {% if zombie_bite %}<span class="zombie-bite" id="zombie-bite-count">0 Bites</span>{% endif %}
+                            {% if zombie_cure %}<span class="zombie-cure" id="zombie-cure-count">0 Cures</span>{% endif %}
+                        </div>
+                    </div>
+                    <div class="sparkline-container">
+                        <div class="sparkline" id="sparkline-zombie-combined">
+                            <!-- Combined Zombie sparkline -->
+                        </div>
+                        <div class="sparkline-label">Combined Zombie Reports - Last 4 Hours</div>
+                    </div>
+                    <div class="sparkline-container">
+                        <div class="sparkline" id="sparkline-zombie-combined-minutes">
+                            <!-- Combined Zombie 30-minute sparkline -->
+                        </div>
+                        <div class="sparkline-label">Last 30 Minutes (Demo)</div>
+                    </div>
+                    <div class="last-activity" id="activity-zombie-combined">No recent activity</div>
+                </div>
+                {% endif %}
+            {% endif %}
+            
+            <div class="disease-grid">
+                {% for disease_type in disease_list %}
+                    {% if disease_type in addresses and not disease_type.startswith('covid_') and not disease_type.startswith('zombie_') %}
+                    <div class="disease-item" id="card-{{ disease_type }}">
+                        <div class="disease-emphasis">
+                            {% if 'flu' in disease_type %}🤧 Flu
+                            {% elif 'strep' in disease_type %}🦠 Strep Throat
+                            {% elif 'a1c' in disease_type %}📊 A1C High
+                            {% else %}{{ disease_type.replace('_', ' ').title() }}
+                            {% endif %}
+                        </div>
+                        <div class="address">{{ addresses[disease_type] }}</div>
+                        
+                        <div class="sparkline-container">
+                            <div class="sparkline" id="sparkline-{{ disease_type }}">
+                                <!-- Sparkline bars will be populated by JavaScript -->
+                            </div>
+                            <div class="sparkline-label">Last 4 Hours</div>
+                        </div>
+                        <div class="sparkline-container">
+                            <div class="sparkline" id="sparkline-{{ disease_type }}-minutes">
+                                <!-- 30-minute sparkline bars -->
+                            </div>
+                            <div class="sparkline-label">Last 30 Minutes (Demo)</div>
+                        </div>
+                        
+                        <div class="transaction-count" id="count-{{ disease_type }}">0 transactions</div>
+                        <div class="last-activity" id="activity-{{ disease_type }}">No recent activity</div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="status" id="connection-status">
+        🔌 Connecting...
+    </div>
+
+    <script>
+        // Initialize Socket.IO connection
+        const socket = io({
+            transports: ['websocket', 'polling'],
+            forceNew: true,
+            reconnection: true,
+            reconnectionAttempts: 5,
+            reconnectionDelay: 1000
+        });
+
+        // Connection status
+        socket.on('connect', function() {
+            console.log('Connected to server');
+            updateConnectionStatus('connected');
+        });
+
+        socket.on('disconnect', function() {
+            console.log('Disconnected from server');
+            updateConnectionStatus('disconnected');
+        });
+
+        socket.on('connect_error', function(error) {
+            console.error('Connection error:', error);
+            updateConnectionStatus('error');
+        });
+
+        // Transaction counters
+        let transactionCounts = {};
+        let totalTransactions = 0;
+        let activeDiseases = new Set();
+        let covidPositive = 0;
+        let covidNegative = 0;
+        let zombieDetected = 0;
+        let zombieBite = 0;
+        let zombieCure = 0;
+
+        // Handle new transactions
+        socket.on('new_transaction', function(data) {
+            console.log('New transaction:', data);
+            
+            // Update counters
+            const diseaseType = data.disease_type;
+            transactionCounts[diseaseType] = (transactionCounts[diseaseType] || 0) + 1;
+            totalTransactions++;
+            activeDiseases.add(diseaseType);
+            
+            // Update COVID counters
+            if (diseaseType === 'covid_positive') {
+                covidPositive++;
+                updateCovidStats();
+                animateCard('covid-combined');
+            } else if (diseaseType === 'covid_negative') {
+                covidNegative++;
+                updateCovidStats();
+                animateCard('covid-combined');
+            } else if (diseaseType === 'zombie_detected') {
+                zombieDetected++;
+                updateZombieStats();
+                animateCard('zombie-combined');
+            } else if (diseaseType === 'zombie_bite') {
+                zombieBite++;
+                updateZombieStats();
+                animateCard('zombie-combined');
+            } else if (diseaseType === 'zombie_cure') {
+                zombieCure++;
+                updateZombieStats();
+                animateCard('zombie-combined');
+            } else {
+                // Update UI for other diseases
+                updateTransactionCount(diseaseType, transactionCounts[diseaseType]);
+                animateCard(diseaseType);
+            }
+            
+            updateLastActivity(diseaseType, new Date(data.timestamp));
+            addToTransactionFeed(data);
+            updateStats();
+            
+            // Update sparklines (simplified - just refresh)
+            loadSparklineData(diseaseType);
+            loadMinuteSparklineData(diseaseType);
+            
+            // Update COVID combined sparklines if this is a COVID transaction
+            if (diseaseType.startsWith('covid_')) {
+                loadCovidCombinedSparkline();
+                loadCovidCombinedMinuteSparkline();
+            }
+            
+            // Update zombie combined sparklines if this is a zombie transaction
+            if (diseaseType.startsWith('zombie_')) {
+                loadZombieCombinedSparkline();
+                loadZombieCombinedMinuteSparkline();
+            }
+        });
+
+        function updateConnectionStatus(status) {
+            const statusEl = document.getElementById('connection-status');
+            statusEl.className = `status ${status}`;
+            
+            switch(status) {
+                case 'connected':
+                    statusEl.innerHTML = '🟢 Connected';
+                    break;
+                case 'disconnected':
+                    statusEl.innerHTML = '🔴 Disconnected';
+                    break;
+                case 'error':
+                    statusEl.innerHTML = '⚠️ Connection Error';
+                    break;
+            }
+        }
+
+        function updateTransactionCount(diseaseType, count) {
+            const countEl = document.getElementById(`count-${diseaseType}`);
+            if (countEl) {
+                countEl.textContent = `${count} transaction${count !== 1 ? 's' : ''}`;
+            }
+        }
+
+        function updateLastActivity(diseaseType, timestamp) {
+            const timeStr = timestamp.toLocaleTimeString();
+            
+            // Update individual disease activity
+            const activityEl = document.getElementById(`activity-${diseaseType}`);
+            if (activityEl) {
+                activityEl.textContent = `Last: ${timeStr}`;
+            }
+            
+            // Update COVID combined activity for COVID tests
+            if (diseaseType.startsWith('covid_')) {
+                const covidActivityEl = document.getElementById('activity-covid-combined');
+                if (covidActivityEl) {
+                    covidActivityEl.textContent = `Last: ${timeStr}`;
+                }
+            }
+            
+            // Update zombie combined activity for zombie tests
+            if (diseaseType.startsWith('zombie_')) {
+                const zombieActivityEl = document.getElementById('activity-zombie-combined');
+                if (zombieActivityEl) {
+                    zombieActivityEl.textContent = `Last: ${timeStr}`;
+                }
+            }
+        }
+
+        function animateCard(diseaseType) {
+            const cardEl = document.getElementById(`card-${diseaseType}`);
+            if (cardEl) {
+                cardEl.classList.add('new-transaction');
+                setTimeout(() => {
+                    cardEl.classList.remove('new-transaction');
+                }, 2000);
+            }
+        }
+
+        function addToTransactionFeed(data) {
+            const feedContent = document.getElementById('feed-content');
+            const item = document.createElement('div');
+            item.className = 'transaction-item';
+            
+            const timestamp = new Date(data.timestamp).toLocaleTimeString();
+            const shortHash = data.hash.substring(0, 10) + '...';
+            
+            item.innerHTML = `
+                <div class="tx-disease">${data.disease_type.replace('_', ' ')}</div>
+                <div class="tx-value">${data.value_eth} ETH</div>
+                <div class="tx-hash">${shortHash}</div>
+                <div style="font-size: 0.7em; opacity: 0.6;">${timestamp}</div>
+            `;
+            
+            feedContent.insertBefore(item, feedContent.firstChild);
+            
+            // Keep only last 10 transactions
+            while (feedContent.children.length > 10) {
+                feedContent.removeChild(feedContent.lastChild);
+            }
+        }
+
+        function updateCovidStats() {
+            const total = covidPositive + covidNegative;
+            const positivePercent = total > 0 ? Math.round((covidPositive / total) * 100) : 0;
+            const negativePercent = total > 0 ? Math.round((covidNegative / total) * 100) : 0;
+            
+            document.getElementById('covid-total').textContent = `${total} Total Tests`;
+            document.getElementById('covid-positive-count').innerHTML = `${covidPositive} Positive <span class="covid-percentage">(${positivePercent}%)</span>`;
+            document.getElementById('covid-negative-count').innerHTML = `${covidNegative} Negative <span class="covid-percentage">(${negativePercent}%)</span>`;
+        }
+
+        function updateZombieStats() {
+            const total = zombieDetected + zombieBite + zombieCure;
+            
+            document.getElementById('zombie-total').textContent = `${total} Total Reports`;
+            document.getElementById('zombie-detected-count').textContent = `${zombieDetected} Detected`;
+            
+            const zombieBiteEl = document.getElementById('zombie-bite-count');
+            if (zombieBiteEl) {
+                zombieBiteEl.textContent = `${zombieBite} Bites`;
+            }
+            
+            const zombieCureEl = document.getElementById('zombie-cure-count');
+            if (zombieCureEl) {
+                zombieCureEl.textContent = `${zombieCure} Cures`;
+            }
+        }
+
+        // Load initial COVID counts from historical data
+        function loadInitialCovidCounts() {
+            console.log('🔍 Loading initial COVID counts...');
+            fetch('/api/historical')
+                .then(response => {
+                    console.log('📡 API response received:', response.status);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('📊 Historical data:', data);
+                    
+                    // Get historical COVID data and sum up the counts
+                    const covidPositiveData = data['covid_positive'] || [];
+                    const covidNegativeData = data['covid_negative'] || [];
+                    
+                    console.log('🦠 COVID positive data:', covidPositiveData);
+                    console.log('🦠 COVID negative data:', covidNegativeData);
+                    
+                    // Sum up all historical data
+                    covidPositive = covidPositiveData.reduce((sum, count) => sum + count, 0);
+                    covidNegative = covidNegativeData.reduce((sum, count) => sum + count, 0);
+                    
+                    console.log(`📈 Calculated totals: ${covidPositive} positive, ${covidNegative} negative`);
+                    
+                    // Update the display
+                    updateCovidStats();
+                    
+                    console.log(`✅ COVID counts loaded and updated`);
+                })
+                .catch(error => {
+                    console.error('❌ Error loading initial COVID counts:', error);
+                });
+        }
+
+        // Load initial zombie counts from historical data
+        function loadInitialZombieCounts() {
+            console.log('🧟 Loading initial zombie counts...');
+            fetch('/api/historical')
+                .then(response => {
+                    console.log('📡 API response received:', response.status);
+                    return response.json();
+                })
+                .then(data => {
+                    console.log('🧟 Zombie historical data:', data);
+                    
+                    // Get historical zombie data and sum up the counts
+                    const zombieDetectedData = data['zombie_detected'] || [];
+                    const zombieBiteData = data['zombie_bite'] || [];
+                    const zombieCureData = data['zombie_cure'] || [];
+                    
+                    console.log('🧟 Zombie detected data:', zombieDetectedData);
+                    console.log('🧟 Zombie bite data:', zombieBiteData);
+                    console.log('🧟 Zombie cure data:', zombieCureData);
+                    
+                    // Sum up all historical data
+                    zombieDetected = zombieDetectedData.reduce((sum, count) => sum + count, 0);
+                    zombieBite = zombieBiteData.reduce((sum, count) => sum + count, 0);
+                    zombieCure = zombieCureData.reduce((sum, count) => sum + count, 0);
+                    
+                    console.log(`🧟 Calculated totals: ${zombieDetected} detected, ${zombieBite} bites, ${zombieCure} cures`);
+                    
+                    // Update the display
+                    updateZombieStats();
+                    
+                    console.log(`✅ Zombie counts loaded and updated`);
+                })
+                .catch(error => {
+                    console.error('❌ Error loading initial zombie counts:', error);
+                });
+        }
+
+        function updateStats() {
+            document.getElementById('total-transactions').textContent = totalTransactions;
+            document.getElementById('active-diseases').textContent = activeDiseases.size;
+        }
+
+        function testTransaction() {
+            console.log('Sending test transaction request');
+            socket.emit('test_transaction');
+        }
+
+        function toggleFeed() {
+            const feed = document.getElementById('transaction-feed');
+            feed.style.display = feed.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // Load sparkline data
+        function loadSparklineData(diseaseType) {
+            fetch(`/api/sparkline/${diseaseType}`)
+                .then(response => response.json())
+                .then(data => {
+                    renderSparkline(diseaseType, data.data);
+                })
+                .catch(error => {
+                    console.error('Error loading sparkline data:', error);
+                });
+        }
+
+        // Load 30-minute sparkline data
+        function loadMinuteSparklineData(diseaseType) {
+            fetch(`/api/sparkline/${diseaseType}/minutes`)
+                .then(response => response.json())
+                .then(data => {
+                    renderSparkline(`${diseaseType}-minutes`, data.data);
+                })
+                .catch(error => {
+                    console.error('Error loading minute sparkline data:', error);
+                });
+        }
+
+        function renderSparkline(diseaseType, data) {
+            const sparklineEl = document.getElementById(`sparkline-${diseaseType}`);
+            if (!sparklineEl) return;
+            
+            const maxValue = Math.max(...data, 1);
+            sparklineEl.innerHTML = '';
+            
+            data.forEach((value, index) => {
+                const bar = document.createElement('div');
+                bar.className = 'sparkline-bar';
+                bar.style.height = `${(value / maxValue) * 100}%`;
+                bar.setAttribute('data-value', value);
+                bar.title = `Hour ${index + 1}: ${value} transactions`;
+                sparklineEl.appendChild(bar);
+            });
+        }
+
+        // Load COVID combined sparkline
+        function loadCovidCombinedSparkline() {
+            fetch('/api/historical')
+                .then(response => response.json())
+                .then(data => {
+                    // Combine COVID positive and negative data
+                    const covidPositiveData = data['covid_positive'] || [];
+                    const covidNegativeData = data['covid_negative'] || [];
+                    
+                    // Ensure both arrays have 24 elements
+                    while (covidPositiveData.length < 24) covidPositiveData.unshift(0);
+                    while (covidNegativeData.length < 24) covidNegativeData.unshift(0);
+                    
+                    // Combine the data
+                    const combinedData = covidPositiveData.map((pos, index) => 
+                        pos + (covidNegativeData[index] || 0)
+                    );
+                    
+                    renderSparkline('covid-combined', combinedData);
+                })
+                .catch(error => {
+                    console.error('Error loading COVID combined sparkline data:', error);
+                });
+        }
+
+        // Load COVID combined 30-minute sparkline
+        function loadCovidCombinedMinuteSparkline() {
+            fetch('/api/historical/minutes')
+                .then(response => response.json())
+                .then(data => {
+                    // Combine COVID positive and negative minute data
+                    const covidPositiveData = data['covid_positive'] || [];
+                    const covidNegativeData = data['covid_negative'] || [];
+                    
+                    // Ensure both arrays have 30 elements
+                    while (covidPositiveData.length < 30) covidPositiveData.unshift(0);
+                    while (covidNegativeData.length < 30) covidNegativeData.unshift(0);
+                    
+                    // Combine the data
+                    const combinedData = covidPositiveData.map((pos, index) => 
+                        pos + (covidNegativeData[index] || 0)
+                    );
+                    
+                    renderSparkline('covid-combined-minutes', combinedData);
+                })
+                .catch(error => {
+                    console.error('Error loading COVID combined minute sparkline data:', error);
+                });
+        }
+
+        function loadZombieCombinedSparkline() {
+            fetch('/api/historical')
+                .then(response => response.json())
+                .then(data => {
+                    // Combine zombie detected, bite, and cure data
+                    const zombieDetectedData = data['zombie_detected'] || [];
+                    const zombieBiteData = data['zombie_bite'] || [];
+                    const zombieCureData = data['zombie_cure'] || [];
+                    
+                    // Ensure all arrays have 24 elements
+                    while (zombieDetectedData.length < 24) zombieDetectedData.unshift(0);
+                    while (zombieBiteData.length < 24) zombieBiteData.unshift(0);
+                    while (zombieCureData.length < 24) zombieCureData.unshift(0);
+                    
+                    // Combine the data
+                    const combinedData = zombieDetectedData.map((detected, index) => 
+                        detected + (zombieBiteData[index] || 0) + (zombieCureData[index] || 0)
+                    );
+                    
+                    renderSparkline('zombie-combined', combinedData);
+                })
+                .catch(error => {
+                    console.error('Error loading zombie combined sparkline data:', error);
+                });
+        }
+
+        function loadZombieCombinedMinuteSparkline() {
+            fetch('/api/historical/minutes')
+                .then(response => response.json())
+                .then(data => {
+                    // Combine zombie detected, bite, and cure minute data
+                    const zombieDetectedData = data['zombie_detected'] || [];
+                    const zombieBiteData = data['zombie_bite'] || [];
+                    const zombieCureData = data['zombie_cure'] || [];
+                    
+                    // Ensure all arrays have 30 elements
+                    while (zombieDetectedData.length < 30) zombieDetectedData.unshift(0);
+                    while (zombieBiteData.length < 30) zombieBiteData.unshift(0);
+                    while (zombieCureData.length < 30) zombieCureData.unshift(0);
+                    
+                    // Combine the data
+                    const combinedData = zombieDetectedData.map((detected, index) => 
+                        detected + (zombieBiteData[index] || 0) + (zombieCureData[index] || 0)
+                    );
+                    
+                    renderSparkline('zombie-combined-minutes', combinedData);
+                })
+                .catch(error => {
+                    console.error('Error loading zombie combined minute sparkline data:', error);
+                });
+        }
+
+        // Load all sparkline data on page load
+        function loadAllSparklines() {
+            // Load 4-hour data
+            fetch('/api/historical')
+                .then(response => response.json())
+                .then(data => {
+                    Object.keys(data).forEach(diseaseType => {
+                        renderSparkline(diseaseType, data[diseaseType]);
+                    });
+                    
+                    // Load COVID combined sparkline
+                    loadCovidCombinedSparkline();
+                    
+                    // Load zombie combined sparkline
+                    loadZombieCombinedSparkline();
+                })
+                .catch(error => {
+                    console.error('Error loading historical data:', error);
+                });
+            
+            // Load 30-minute data
+            fetch('/api/historical/minutes')
+                .then(response => response.json())
+                .then(data => {
+                    Object.keys(data).forEach(diseaseType => {
+                        renderSparkline(`${diseaseType}-minutes`, data[diseaseType]);
+                    });
+                    
+                    // Load COVID combined minute sparkline
+                    loadCovidCombinedMinuteSparkline();
+                    
+                    // Load zombie combined minute sparkline
+                    loadZombieCombinedMinuteSparkline();
+                })
+                .catch(error => {
+                    console.error('Error loading minute historical data:', error);
+                });
+        }
+
+        // Client-side heartbeat
+        setInterval(() => {
+            if (socket.connected) {
+                socket.emit('ping');
+            }
+        }, 30000);
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadInitialCovidCounts();  // Load COVID counts first
+            loadInitialZombieCounts();  // Load zombie counts
+            loadAllSparklines();
+            
+            // Refresh sparklines every 5 minutes
+            setInterval(loadAllSparklines, 5 * 60 * 1000);
+        });
+    </script>
+</body>
+</html>

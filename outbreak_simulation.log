@@ -1,0 +1,13 @@
+2025-08-31 13:42:32,955 - INFO - Loaded 50 west coast patients
+2025-08-31 13:42:32,955 - INFO - Loaded 55 east coast patients
+2025-08-31 13:42:32,955 - INFO - Loaded 2 other patients
+2025-08-31 13:42:32,955 - INFO - 🚨 Starting EpiChain Outbreak Simulation (Duration: 5 minutes)
+2025-08-31 13:42:32,955 - INFO - Selected Patient Zero in San Francisco: Jason Epichain Gray (EpiChain) (84e5b220-2f39-4c66-958e-5c353a953964)
+2025-08-31 13:42:32,955 - INFO - 🧟 🚨 WEST COAST ZOMBIE OUTBREAK STARTED in San Francisco
+2025-08-31 13:42:33,167 - INFO - Retrieved Canvas bearer token
+2025-08-31 13:42:33,167 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient 84e5b220-2f39-4c66-958e-5c353a953964 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:42:33,453 - ERROR - 🧟 ❌ FAILED: Zombie Virus RNA [Presence] in Blood for patient 84e5b220-2f39-4c66-958e-5c353a953964 - Status 422: {"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"business-rule","details":{"text":"Patient not found."}}]}
+2025-08-31 13:42:33,456 - INFO - 🧟 Posting Zombie Antibodies [Titer] in Serum lab report for patient 84e5b220-2f39-4c66-958e-5c353a953964 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:42:33,686 - ERROR - 🧟 ❌ FAILED: Zombie Antibodies [Titer] in Serum for patient 84e5b220-2f39-4c66-958e-5c353a953964 - Status 422: {"resourceType":"OperationOutcome","issue":[{"severity":"error","code":"business-rule","details":{"text":"Patient not found."}}]}
+2025-08-31 13:42:33,688 - ERROR - 🧟 Failed to process zombie infection: Jason Epichain Gray (EpiChain)
+2025-08-31 13:43:22,866 - INFO - Simulation interrupted by user

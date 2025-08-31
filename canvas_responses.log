@@ -1,0 +1,152 @@
+2025-08-31 13:54:42,192 - INFO - Starting Canvas API patient posting - logging to canvas_responses.log
+2025-08-31 13:54:42,481 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:42,482 - INFO - Posting patient: Jennifer Epichain Martin to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:42,932 - INFO - ✅ SUCCESS: Jennifer Epichain Martin created with ID: a69b1f41aacc4aecb3c84a0b4e47344e
+2025-08-31 13:54:43,068 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:43,068 - INFO - Posting patient: Eric Epichain Hines to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:43,506 - INFO - ✅ SUCCESS: Eric Epichain Hines created with ID: 32e8c9ffcf93495097fed9271995621e
+2025-08-31 13:54:43,698 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:43,699 - INFO - Posting patient: Lauren Epichain Russell to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:44,070 - INFO - ✅ SUCCESS: Lauren Epichain Russell created with ID: 569177c7c76e475492c63cd7bd3afc95
+2025-08-31 13:54:44,215 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:44,215 - INFO - Posting patient: Valerie Epichain Parrish to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:44,641 - INFO - ✅ SUCCESS: Valerie Epichain Parrish created with ID: 1c8fd86859ec4a42860870eefbab574d
+2025-08-31 13:54:44,792 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:44,792 - INFO - Posting patient: Pedro Epichain Martin to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:45,212 - INFO - ✅ SUCCESS: Pedro Epichain Martin created with ID: 2867c0323c0a47efb624521ee4ae88db
+2025-08-31 13:54:45,391 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:45,391 - INFO - Posting patient: William Epichain Mcguire to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:45,759 - INFO - ✅ SUCCESS: William Epichain Mcguire created with ID: 6298c863db824588a2ae08ad24f4b5b0
+2025-08-31 13:54:45,918 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:45,918 - INFO - Posting patient: Rachel Epichain Jennings to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:46,347 - INFO - ✅ SUCCESS: Rachel Epichain Jennings created with ID: ebf87c3109a9409abb396da25ba06290
+2025-08-31 13:54:46,497 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:46,498 - INFO - Posting patient: Robert Epichain Bryant to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:46,945 - INFO - ✅ SUCCESS: Robert Epichain Bryant created with ID: b78e187265f848238d7f899ac0ab13e8
+2025-08-31 13:54:47,104 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:47,104 - INFO - Posting patient: Carrie Epichain Cortez to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:47,510 - INFO - ✅ SUCCESS: Carrie Epichain Cortez created with ID: 391bc76ce44149c78cc2e036b6a4422b
+2025-08-31 13:54:47,667 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:47,667 - INFO - Posting patient: John Epichain Taylor to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:48,069 - INFO - ✅ SUCCESS: John Epichain Taylor created with ID: 0fd77cfc024842c5be07a2c68de68f6f
+2025-08-31 13:54:48,223 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:48,223 - INFO - Posting patient: Michael Epichain Silva to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:48,615 - INFO - ✅ SUCCESS: Michael Epichain Silva created with ID: b654f30dd3cd49d88098d39fa8f281a7
+2025-08-31 13:54:48,810 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:48,810 - INFO - Posting patient: Megan Epichain Scott to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:49,189 - INFO - ✅ SUCCESS: Megan Epichain Scott created with ID: 794edbc5231045e6b485c3da68bba929
+2025-08-31 13:54:49,563 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:49,563 - INFO - Posting patient: Joel Epichain Underwood to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:50,031 - INFO - ✅ SUCCESS: Joel Epichain Underwood created with ID: fd5472c20a4041f6acafe3658e53c8bd
+2025-08-31 13:54:50,195 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:50,195 - INFO - Posting patient: Donald Epichain Brock to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:50,592 - INFO - ✅ SUCCESS: Donald Epichain Brock created with ID: b48769a5ca6b4df4bc91a3d3264b21db
+2025-08-31 13:54:50,757 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:50,757 - INFO - Posting patient: Haley Epichain Long to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:51,132 - INFO - ✅ SUCCESS: Haley Epichain Long created with ID: 332ac7bb311a48bb9a5cb3e4b618d0a4
+2025-08-31 13:54:51,292 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:51,292 - INFO - Posting patient: Ashley Epichain Gregory to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:51,750 - INFO - ✅ SUCCESS: Ashley Epichain Gregory created with ID: b6d415b36034414eb1cb10c09e2cf7f1
+2025-08-31 13:54:51,941 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:51,942 - INFO - Posting patient: Suzanne Epichain Moran to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:52,445 - INFO - ✅ SUCCESS: Suzanne Epichain Moran created with ID: a107e1e37fd24f8d925c049aaa23587c
+2025-08-31 13:54:52,608 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:52,609 - INFO - Posting patient: Lisa Epichain Zimmerman to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:53,036 - INFO - ✅ SUCCESS: Lisa Epichain Zimmerman created with ID: 2743b163e68b4284a934c5d4588107b1
+2025-08-31 13:54:53,205 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:53,205 - INFO - Posting patient: Cynthia Epichain Mitchell to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:53,591 - INFO - ✅ SUCCESS: Cynthia Epichain Mitchell created with ID: fa43cd47b87e4cf4a35fc84ed204c3ea
+2025-08-31 13:54:53,725 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:53,725 - INFO - Posting patient: Yolanda Epichain Ramirez to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:54,119 - INFO - ✅ SUCCESS: Yolanda Epichain Ramirez created with ID: 8989ab0fa226482f91c16f047a23700f
+2025-08-31 13:54:54,302 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:54,302 - INFO - Posting patient: Catherine Epichain Moore to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:54,673 - INFO - ✅ SUCCESS: Catherine Epichain Moore created with ID: c523585eb3ea4947b733e85e89f0bcab
+2025-08-31 13:54:54,850 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:54,850 - INFO - Posting patient: Mark Epichain Murphy to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:55,206 - INFO - ✅ SUCCESS: Mark Epichain Murphy created with ID: d4a1303910b24affbf86c51bf066a42c
+2025-08-31 13:54:55,389 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:55,390 - INFO - Posting patient: Emily Epichain Meyers to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:55,767 - INFO - ✅ SUCCESS: Emily Epichain Meyers created with ID: b9c4bab9dce84a1c8c91db5427b7278e
+2025-08-31 13:54:55,918 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:55,918 - INFO - Posting patient: Miranda Epichain King to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:56,279 - INFO - ✅ SUCCESS: Miranda Epichain King created with ID: cc31b953de9d4c568267544a8932a48e
+2025-08-31 13:54:56,427 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:56,428 - INFO - Posting patient: Amanda Epichain Campbell to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:56,777 - INFO - ✅ SUCCESS: Amanda Epichain Campbell created with ID: e0180cb34e14424c824b8e4c9e58e8b2
+2025-08-31 13:54:56,922 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:56,922 - INFO - Posting patient: Michelle Epichain Miller to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:57,311 - INFO - ✅ SUCCESS: Michelle Epichain Miller created with ID: be6677c8312a4b778ee8153af9cb2e46
+2025-08-31 13:54:57,451 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:57,452 - INFO - Posting patient: Joseph Epichain Paul to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:57,876 - INFO - ✅ SUCCESS: Joseph Epichain Paul created with ID: 0c4d538e18d6410b98392aae05ed6902
+2025-08-31 13:54:58,036 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:58,037 - INFO - Posting patient: Christina Epichain Ballard to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:58,450 - INFO - ✅ SUCCESS: Christina Epichain Ballard created with ID: 94ac99560e144e75b9f8d279325947b9
+2025-08-31 13:54:58,606 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:58,606 - INFO - Posting patient: Crystal Epichain Keller to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:59,048 - INFO - ✅ SUCCESS: Crystal Epichain Keller created with ID: ea1c33aca5ec4eb2856427ef2bf073f0
+2025-08-31 13:54:59,194 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:59,195 - INFO - Posting patient: Joanna Epichain Sanders to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:54:59,566 - INFO - ✅ SUCCESS: Joanna Epichain Sanders created with ID: 3e92e209e57747cea0f4c6ffbcb06a76
+2025-08-31 13:54:59,737 - INFO - Automatically retrieved bearer token
+2025-08-31 13:54:59,738 - INFO - Posting patient: Brooke Epichain Green to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:00,152 - INFO - ✅ SUCCESS: Brooke Epichain Green created with ID: 030874fd497c4e3ab43c0fac5e07f5c3
+2025-08-31 13:55:00,301 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:00,301 - INFO - Posting patient: Christine Epichain Smith to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:00,703 - INFO - ✅ SUCCESS: Christine Epichain Smith created with ID: 3bf17a9fdaca48b0974ca1fa81095697
+2025-08-31 13:55:00,885 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:00,885 - INFO - Posting patient: Michael Epichain Lee to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:01,373 - INFO - ✅ SUCCESS: Michael Epichain Lee created with ID: 018428a6775749d0ab02734ddec5f2e5
+2025-08-31 13:55:01,570 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:01,571 - INFO - Posting patient: Bryan Epichain Wood to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:01,949 - INFO - ✅ SUCCESS: Bryan Epichain Wood created with ID: e25f742fc1d94d7ba6bacbeb48113e80
+2025-08-31 13:55:02,111 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:02,111 - INFO - Posting patient: Mark Epichain Long to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:02,592 - INFO - ✅ SUCCESS: Mark Epichain Long created with ID: 8f0ee6fe1a2643cf9167a06c6e1d224a
+2025-08-31 13:55:02,756 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:02,756 - INFO - Posting patient: Bobby Epichain Hunter to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:03,342 - INFO - ✅ SUCCESS: Bobby Epichain Hunter created with ID: bb1ea9e85fb0474e913e50f81c99ecce
+2025-08-31 13:55:03,524 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:03,524 - INFO - Posting patient: Edward Epichain Velazquez to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:03,906 - INFO - ✅ SUCCESS: Edward Epichain Velazquez created with ID: 8faab30858c94181863c8f3b5a2b24ad
+2025-08-31 13:55:04,047 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:04,047 - INFO - Posting patient: Dylan Epichain Wilson to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:04,532 - INFO - ✅ SUCCESS: Dylan Epichain Wilson created with ID: 478fc41d48ea46929def36c064f8025f
+2025-08-31 13:55:04,684 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:04,684 - INFO - Posting patient: Sheena Epichain Cannon to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:05,036 - INFO - ✅ SUCCESS: Sheena Epichain Cannon created with ID: 57bda2d903e34e45b5ee7a61ef43ec21
+2025-08-31 13:55:05,184 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:05,184 - INFO - Posting patient: Cassie Epichain Harris to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:05,566 - INFO - ✅ SUCCESS: Cassie Epichain Harris created with ID: 03d90b56e4d044569b53f976fc21c8ba
+2025-08-31 13:55:05,710 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:05,710 - INFO - Posting patient: Kim Epichain Singleton to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:06,127 - INFO - ✅ SUCCESS: Kim Epichain Singleton created with ID: dddb368ef2a2437f9ab27d3e87fe92d5
+2025-08-31 13:55:06,289 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:06,289 - INFO - Posting patient: David Epichain Richardson to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:06,721 - INFO - ✅ SUCCESS: David Epichain Richardson created with ID: a8447e3d0c4d41bf8c0bf609d9d4cf55
+2025-08-31 13:55:06,869 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:06,870 - INFO - Posting patient: Jerry Epichain Burns to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:07,332 - INFO - ✅ SUCCESS: Jerry Epichain Burns created with ID: 6e521eb9e85f410cb9f214206837e9f2
+2025-08-31 13:55:07,532 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:07,532 - INFO - Posting patient: Vanessa Epichain Watkins to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:07,921 - INFO - ✅ SUCCESS: Vanessa Epichain Watkins created with ID: 37edc6811b2d49b58755db19d5567d8a
+2025-08-31 13:55:08,068 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:08,069 - INFO - Posting patient: Lisa Epichain Jones to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:08,484 - INFO - ✅ SUCCESS: Lisa Epichain Jones created with ID: 05f99f97797d4c17a8d5b398fc3e9f02
+2025-08-31 13:55:08,807 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:08,807 - INFO - Posting patient: Benjamin Epichain Montgomery to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:09,201 - INFO - ✅ SUCCESS: Benjamin Epichain Montgomery created with ID: 4fef70fbe8f145d2b6e0258888a9bfe1
+2025-08-31 13:55:09,349 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:09,349 - INFO - Posting patient: Lisa Epichain Farmer to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:09,711 - INFO - ✅ SUCCESS: Lisa Epichain Farmer created with ID: 49eb406d2545403db77721624c6eff9f
+2025-08-31 13:55:09,848 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:09,848 - INFO - Posting patient: Marcus Epichain Dunn to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:10,283 - INFO - ✅ SUCCESS: Marcus Epichain Dunn created with ID: dddd47ebac4540a6ab715027f94cf7ac
+2025-08-31 13:55:10,447 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:10,448 - INFO - Posting patient: Mario Epichain Brown to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:10,807 - INFO - ✅ SUCCESS: Mario Epichain Brown created with ID: 97b01a2a00cf4ec3ba8eb30f8afbbe36
+2025-08-31 13:55:10,981 - INFO - Automatically retrieved bearer token
+2025-08-31 13:55:10,981 - INFO - Posting patient: Gregory Epichain White to https://fumage-xpc-dev.canvasmedical.com/Patient
+2025-08-31 13:55:11,339 - INFO - ✅ SUCCESS: Gregory Epichain White created with ID: 2db9c81e8ddd49abb92adbeda44b9033
+2025-08-31 13:55:11,343 - INFO - Patient tracking data saved to patient_tracking_submitted.csv

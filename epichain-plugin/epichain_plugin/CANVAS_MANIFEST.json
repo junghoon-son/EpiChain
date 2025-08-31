@@ -1,0 +1,27 @@
+{
+    "sdk_version": "0.1.4",
+    "plugin_version": "Awesomest Version",
+    "name": "epichain_plugin",
+    "description": "A plugin that responds to specific LOINC lab results and prints their values",
+    "components": {
+        "protocols": [
+            {
+                "class": "epichain_plugin.protocols.covid_protocol:LabUpdateProtocol",
+                "description": "Protocol that extracts and prints values for specific LOINC lab results"
+            },
+            {
+                "class": "epichain_plugin.protocols.zombie_protocol:ZombieDetectionProtocol",
+                "description": "Protocol that detects zombie virus outbreaks from lab results"
+            }
+        ],
+        "commands": [],
+        "content": [],
+        "views": []
+    },
+    "secrets": [],
+    "tags": {},
+    "references": [],
+    "license": "",
+    "diagram": false,
+    "readme": "./README.md"
+}

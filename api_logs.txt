@@ -1,0 +1,31 @@
+🚀 Starting EpiChain API Service
+==================================================
+⚠️ Invalid address format for hawaii_zombie_detected: 0x4475580f6e6b77ebed5caaec9cfa9142f6e1447
+✅ Loaded geographic config for network: polygon_amoy
+📍 Available addresses: 187 (includes state-level)
+🔄 Trying RPC: https://rpc-amoy.polygon.technology/
+✅ Connected to: https://rpc-amoy.polygon.technology/
+✅ Loaded lab wallet: 0x4e1BFECACF00C72D409cfDdCb5fb62263bcC7bcf
+💰 Wallet balance: 0.450519 POL
+✅ EpiChain API service initialized successfully
+
+🌐 API Endpoints:
+   GET  /health          - Health check
+   POST /api/report      - Receive COVID reports
+   GET  /api/addresses   - Get CDC addresses
+   GET  /api/wallet      - Get wallet info
+
+📡 Canvas Protocol Configuration:
+   Update EPICHAIN_API_URL to: http://localhost:8000/api/report
+
+==================================================
+🎯 Service ready! Waiting for COVID reports from Canvas...
+ * Serving Flask app 'epichain_api_service'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://192.168.50.166:8000
+Press CTRL+C to quit
+127.0.0.1 - - [31/Aug/2025 12:50:35] "POST /api/report HTTP/1.1" 200 -
+127.0.0.1 - - [31/Aug/2025 12:50:43] "POST /api/report HTTP/1.1" 200 -

@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🗺️ EpiChain Geographic Monitor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        .controls {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .control-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        select, button {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        button {
+            background: #2196F3;
+            color: white;
+            border: none;
+            font-weight: 500;
+        }
+
+        button:hover {
+            background: #1976D2;
+        }
+
+        .map-container {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 1rem;
+        }
+
+        .map-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        #us-map {
+            width: 100%;
+            height: 500px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+            border: 1px solid #ddd;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .covid-positive { color: #f44336; }
+        .covid-negative { color: #4caf50; }
+        .zombie-detected { color: #9c27b0; }
+
+        .state-tooltip {
+            position: absolute;
+            background: rgba(0,0,0,0.9);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            pointer-events: none;
+            z-index: 1000;
+            max-width: 200px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .control-group {
+                justify-content: space-between;
+            }
+            
+            .legend {
+                justify-content: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🗺️ EpiChain Geographic Disease Monitor</h1>
+        <p>Real-time COVID-19 and Zombie outbreak tracking across the United States</p>
+    </div>
+
+    <div class="container">
+        <div class="controls">
+            <div class="control-group">
+                <label for="disease-select">Disease Type:</label>
+                <select id="disease-select">
+                    <option value="covid_positive">COVID-19 Positive</option>
+                    <option value="zombie_detected">Zombie Detected</option>
+                    <option value="combined">Combined Threats</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="time-range">Time Range:</label>
+                <select id="time-range">
+                    <option value="4h">Last 4 Hours</option>
+                    <option value="30m">Last 30 Minutes</option>
+                    <option value="7d">Last 7 Days</option>
+                </select>
+            </div>
+            
+            <button onclick="refreshData()">🔄 Refresh Data</button>
+            <button onclick="refreshBlockchainData()">⛓️ Refresh Blockchain</button>
+            <button onclick="toggleAnimation()">⏸️ Pause Animation</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number covid-positive" id="total-covid">0</div>
+                <div class="stat-label">Total COVID Cases</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number zombie-detected" id="total-zombie">0</div>
+                <div class="stat-label">Total Zombie Cases</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="affected-states">0</div>
+                <div class="stat-label">Affected States</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="last-update">--:--</div>
+                <div class="stat-label">Last Update</div>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div class="map-title">Disease Cases by State</div>
+            <div id="us-map" class="loading">Loading US map...</div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #e8f5e8;"></div>
+                    <span>0 cases</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ffeb3b;"></div>
+                    <span>1-5 cases</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ff9800;"></div>
+                    <span>6-15 cases</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #f44336;"></div>
+                    <span>16+ cases</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #9c27b0;"></div>
+                    <span>Zombie outbreak</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="state-tooltip" id="tooltip" style="display: none;"></div>
+
+    <script>
+        // Global variables
+        let stateData = {}, animationInterval, isAnimationPaused = false;
+        const tooltip = document.getElementById('tooltip');
+        
+        // State grid layout (simplified US map using CSS Grid)
+        const stateGrid = {
+            'WA': {row: 1, col: 2}, 'OR': {row: 2, col: 2}, 'CA': {row: 3, col: 2}, 'NV': {row: 3, col: 3},
+            'ID': {row: 2, col: 3}, 'UT': {row: 3, col: 4}, 'AZ': {row: 4, col: 3}, 'MT': {row: 1, col: 4},
+            'WY': {row: 2, col: 4}, 'CO': {row: 3, col: 5}, 'NM': {row: 4, col: 4}, 'ND': {row: 1, col: 5},
+            'SD': {row: 2, col: 5}, 'NE': {row: 3, col: 6}, 'KS': {row: 4, col: 6}, 'OK': {row: 5, col: 6},
+            'TX': {row: 5, col: 5}, 'MN': {row: 1, col: 6}, 'IA': {row: 2, col: 6}, 'MO': {row: 3, col: 7},
+            'AR': {row: 4, col: 7}, 'LA': {row: 5, col: 7}, 'WI': {row: 1, col: 7}, 'IL': {row: 2, col: 7},
+            'IN': {row: 2, col: 8}, 'MI': {row: 1, col: 8}, 'OH': {row: 2, col: 9}, 'KY': {row: 3, col: 8},
+            'TN': {row: 3, col: 9}, 'MS': {row: 4, col: 8}, 'AL': {row: 4, col: 9}, 'GA': {row: 4, col: 10},
+            'FL': {row: 5, col: 10}, 'SC': {row: 4, col: 11}, 'NC': {row: 3, col: 11}, 'VA': {row: 3, col: 12},
+            'WV': {row: 2, col: 10}, 'PA': {row: 2, col: 11}, 'NY': {row: 1, col: 11}, 'VT': {row: 1, col: 12},
+            'NH': {row: 1, col: 13}, 'ME': {row: 1, col: 14}, 'MA': {row: 2, col: 13}, 'RI': {row: 2, col: 14},
+            'CT': {row: 2, col: 12}, 'NJ': {row: 3, col: 13}, 'DE': {row: 3, col: 14}, 'MD': {row: 3, col: 10},
+            'AK': {row: 6, col: 1}, 'HI': {row: 6, col: 2}
+        };
+
+        // Initialize the simplified map
+        function initializeMap() {
+            try {
+                const mapContainer = document.getElementById("us-map");
+                mapContainer.innerHTML = "";
+                
+                // Create grid container
+                const gridContainer = document.createElement('div');
+                gridContainer.style.cssText = `
+                    display: grid;
+                    grid-template-columns: repeat(14, 1fr);
+                    grid-template-rows: repeat(6, 1fr);
+                    gap: 2px;
+                    width: 100%;
+                    height: 100%;
+                    padding: 20px;
+                `;
+                
+                // Create state boxes
+                Object.entries(stateGrid).forEach(([state, pos]) => {
+                    const stateBox = document.createElement('div');
+                    stateBox.id = `state-${state}`;
+                    stateBox.className = 'state-box';
+                    stateBox.textContent = state;
+                    stateBox.style.cssText = `
+                        grid-row: ${pos.row};
+                        grid-column: ${pos.col};
+                        background: #e8f5e8;
+                        border: 1px solid #ccc;
+                        border-radius: 4px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-size: 12px;
+                        font-weight: bold;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        min-height: 40px;
+                    `;
+                    
+                    // Add event listeners
+                    stateBox.addEventListener('mouseenter', (e) => showTooltip(e, state));
+                    stateBox.addEventListener('mousemove', moveTooltip);
+                    stateBox.addEventListener('mouseleave', hideTooltip);
+                    stateBox.addEventListener('click', () => clickState(state));
+                    
+                    gridContainer.appendChild(stateBox);
+                });
+                
+                mapContainer.appendChild(gridContainer);
+                
+                console.log("✅ Simplified US map initialized successfully");
+                
+                // Start data refresh
+                refreshData();
+                startAnimation();
+                
+            } catch (error) {
+                console.error("❌ Error loading map:", error);
+                document.getElementById("us-map").innerHTML = "Error loading map. Please refresh the page.";
+            }
+        }
+
+        // Load real state data from API
+        function loadRealStateData() {
+            fetch('/api/geographic/states')
+                .then(response => response.json())
+                .then(data => {
+                    // Convert state names to abbreviations for our grid
+                    const stateNameToAbbr = {
+                        'alabama': 'AL', 'alaska': 'AK', 'arizona': 'AZ', 'arkansas': 'AR',
+                        'california': 'CA', 'colorado': 'CO', 'connecticut': 'CT', 'delaware': 'DE',
+                        'florida': 'FL', 'georgia': 'GA', 'hawaii': 'HI', 'idaho': 'ID',
+                        'illinois': 'IL', 'indiana': 'IN', 'iowa': 'IA', 'kansas': 'KS',
+                        'kentucky': 'KY', 'louisiana': 'LA', 'maine': 'ME', 'maryland': 'MD',
+                        'massachusetts': 'MA', 'michigan': 'MI', 'minnesota': 'MN', 'mississippi': 'MS',
+                        'missouri': 'MO', 'montana': 'MT', 'nebraska': 'NE', 'nevada': 'NV',
+                        'new_hampshire': 'NH', 'new_jersey': 'NJ', 'new_mexico': 'NM', 'new_york': 'NY',
+                        'north_carolina': 'NC', 'north_dakota': 'ND', 'ohio': 'OH', 'oklahoma': 'OK',
+                        'oregon': 'OR', 'pennsylvania': 'PA', 'rhode_island': 'RI', 'south_carolina': 'SC',
+                        'south_dakota': 'SD', 'tennessee': 'TN', 'texas': 'TX', 'utah': 'UT',
+                        'vermont': 'VT', 'virginia': 'VA', 'washington': 'WA', 'west_virginia': 'WV',
+                        'wisconsin': 'WI', 'wyoming': 'WY'
+                    };
+                    
+                    // Update stateData with real blockchain data
+                    Object.keys(data).forEach(stateName => {
+                        const stateAbbr = stateNameToAbbr[stateName];
+                        if (stateAbbr) {
+                            stateData[stateAbbr] = {
+                                covid_positive: data[stateName].covid_positive || 0,
+                                covid_negative: data[stateName].covid_negative || 0,
+                                zombie_detected: data[stateName].zombie_detected || 0,
+                                zombie_bite: data[stateName].zombie_bite || 0,
+                                zombie_cure: data[stateName].zombie_cure || 0,
+                                name: stateAbbr
+                            };
+                        }
+                    });
+                    
+                    console.log("✅ Real state data loaded from blockchain");
+                })
+                .catch(error => {
+                    console.error('❌ Error loading real state data:', error);
+                    // Fallback to mock data if API fails
+                    generateMockData();
+                });
+        }
+        
+        // Generate mock state data (fallback)
+        function generateMockData() {
+            const states = Object.keys(stateGrid);
+            const diseaseType = document.getElementById('disease-select').value;
+            
+            states.forEach(state => {
+                if (!stateData[state]) {
+                    stateData[state] = {
+                        covid_positive: Math.floor(Math.random() * 25),
+                        covid_negative: Math.floor(Math.random() * 50),
+                        zombie_detected: Math.floor(Math.random() * 10),
+                        zombie_bite: Math.floor(Math.random() * 5),
+                        zombie_cure: Math.floor(Math.random() * 3),
+                        name: state
+                    };
+                }
+                
+                // Simulate new cases occasionally
+                if (Math.random() < 0.1) {
+                    if (diseaseType === 'covid_positive' || diseaseType === 'combined') {
+                        stateData[state].covid_positive += Math.floor(Math.random() * 3);
+                        stateData[state].covid_negative += Math.floor(Math.random() * 5);
+                    }
+                    if (diseaseType === 'zombie_detected' || diseaseType === 'combined') {
+                        stateData[state].zombie_detected += Math.floor(Math.random() * 2);
+                        stateData[state].zombie_bite += Math.floor(Math.random() * 1);
+                        if (Math.random() < 0.3) { // Less frequent cures
+                            stateData[state].zombie_cure += 1;
+                        }
+                    }
+                }
+            });
+        }
+
+        // Get color based on case count
+        function getStateColor(cases, diseaseType) {
+            if (diseaseType === 'zombie_detected' && cases > 0) {
+                return '#9c27b0'; // Purple for zombies
+            }
+            
+            if (cases === 0) return '#e8f5e8';
+            if (cases <= 5) return '#ffeb3b';
+            if (cases <= 15) return '#ff9800';
+            return '#f44336';
+        }
+
+        // Update map colors
+        function updateMapColors() {
+            const diseaseType = document.getElementById('disease-select').value;
+            
+            Object.keys(stateGrid).forEach(state => {
+                const stateBox = document.getElementById(`state-${state}`);
+                if (!stateBox) return;
+                
+                const data = stateData[state];
+                if (!data) {
+                    stateBox.style.background = '#e8f5e8';
+                    return;
+                }
+                
+                let cases = 0;
+                if (diseaseType === 'covid_positive') {
+                    cases = data.covid_positive || 0;
+                } else if (diseaseType === 'zombie_detected') {
+                    cases = (data.zombie_detected || 0) + (data.zombie_bite || 0) + (data.zombie_cure || 0);
+                } else if (diseaseType === 'combined') {
+                    const covidTotal = (data.covid_positive || 0) + (data.covid_negative || 0);
+                    const zombieTotal = (data.zombie_detected || 0) + (data.zombie_bite || 0) + (data.zombie_cure || 0);
+                    cases = covidTotal + zombieTotal;
+                }
+                
+                stateBox.style.background = getStateColor(cases, diseaseType);
+            });
+        }
+
+        // Update statistics
+        function updateStats() {
+            let totalCovid = 0, totalZombie = 0, affectedStates = 0;
+            
+            Object.values(stateData).forEach(state => {
+                totalCovid += (state.covid_positive || 0) + (state.covid_negative || 0);
+                totalZombie += (state.zombie_detected || 0) + (state.zombie_bite || 0) + (state.zombie_cure || 0);
+                if (totalCovid > 0 || totalZombie > 0) {
+                    affectedStates++;
+                }
+            });
+            
+            document.getElementById('total-covid').textContent = totalCovid;
+            document.getElementById('total-zombie').textContent = totalZombie;
+            document.getElementById('affected-states').textContent = affectedStates;
+            document.getElementById('last-update').textContent = new Date().toLocaleTimeString();
+        }
+
+        // Tooltip functions
+        function showTooltip(event, state) {
+            const data = stateData[state];
+            const diseaseType = document.getElementById('disease-select').value;
+            
+            let content = `<strong>${state}</strong><br/>`;
+            
+            if (data) {
+                if (diseaseType === 'covid_positive' || diseaseType === 'combined') {
+                    content += `🦠 COVID-19: ${data.covid_positive || 0} positive<br/>`;
+                    content += `✅ COVID-19: ${data.covid_negative || 0} negative<br/>`;
+                }
+                if (diseaseType === 'zombie_detected' || diseaseType === 'combined') {
+                    const totalZombies = (data.zombie_detected || 0) + (data.zombie_bite || 0) + (data.zombie_cure || 0);
+                    content += `🧟 Zombie Reports: ${totalZombies} total<br/>`;
+                    if (totalZombies > 0) {
+                        content += `  └ ${data.zombie_detected || 0} detected<br/>`;
+                        content += `  └ ${data.zombie_bite || 0} bites<br/>`;
+                        content += `  └ ${data.zombie_cure || 0} cures<br/>`;
+                    }
+                }
+            } else {
+                content += 'No data available';
+            }
+            
+            tooltip.innerHTML = content;
+            tooltip.style.display = 'block';
+            moveTooltip(event);
+        }
+
+        function moveTooltip(event) {
+            tooltip.style.left = (event.pageX + 10) + 'px';
+            tooltip.style.top = (event.pageY - 10) + 'px';
+        }
+
+        function hideTooltip() {
+            tooltip.style.display = 'none';
+        }
+
+        function clickState(state) {
+            const data = stateData[state];
+            
+            if (data) {
+                const covidTotal = (data.covid_positive || 0) + (data.covid_negative || 0);
+                const zombieTotal = (data.zombie_detected || 0) + (data.zombie_bite || 0) + (data.zombie_cure || 0);
+                
+                alert(`${state} Details:\n🦠 COVID-19: ${covidTotal} total (${data.covid_positive || 0} positive, ${data.covid_negative || 0} negative)\n🧟 Zombies: ${zombieTotal} total (${data.zombie_detected || 0} detected, ${data.zombie_bite || 0} bites, ${data.zombie_cure || 0} cures)`);
+            } else {
+                alert(`${state}: No data available`);
+            }
+        }
+
+        // Control functions
+        function refreshData() {
+            loadRealStateData();
+            updateMapColors();
+            updateStats();
+            console.log("🔄 Data refreshed from blockchain");
+        }
+
+        function refreshBlockchainData() {
+            console.log("⛓️ Refreshing blockchain data...");
+            
+            fetch('/api/refresh-blockchain')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        console.log("✅ Blockchain data refreshed successfully");
+                        // Reload the map data after blockchain refresh
+                        setTimeout(() => {
+                            refreshData();
+                        }, 2000); // Wait 2 seconds for processing
+                    } else {
+                        console.error("❌ Failed to refresh blockchain data:", data.message);
+                        alert("Failed to refresh blockchain data: " + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error("❌ Error refreshing blockchain data:", error);
+                    alert("Error refreshing blockchain data. Check console for details.");
+                });
+        }
+
+        function toggleAnimation() {
+            const button = event.target;
+            
+            if (isAnimationPaused) {
+                startAnimation();
+                button.textContent = "⏸️ Pause Animation";
+                isAnimationPaused = false;
+            } else {
+                stopAnimation();
+                button.textContent = "▶️ Resume Animation";
+                isAnimationPaused = true;
+            }
+        }
+
+        function startAnimation() {
+            if (animationInterval) clearInterval(animationInterval);
+            
+            animationInterval = setInterval(() => {
+                if (!isAnimationPaused) {
+                    refreshData();
+                }
+            }, 5000); // Update every 5 seconds
+        }
+
+        function stopAnimation() {
+            if (animationInterval) {
+                clearInterval(animationInterval);
+                animationInterval = null;
+            }
+        }
+
+        // Event listeners
+        document.getElementById('disease-select').addEventListener('change', () => {
+            updateMapColors();
+            updateStats();
+        });
+
+        document.getElementById('time-range').addEventListener('change', () => {
+            refreshData();
+        });
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', initializeMap);
+    </script>
+</body>
+</html>

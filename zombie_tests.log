@@ -1,0 +1,408 @@
+2025-08-31 13:19:35,503 - INFO - 🧟 Starting zombie outbreak population for patient cd00c381e91749898b2995381c8b13e9 - logging to zombie_tests.log
+2025-08-31 13:19:35,718 - INFO - Automatically retrieved bearer token
+2025-08-31 13:19:35,719 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:19:40,179 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:19:40,340 - INFO - Automatically retrieved bearer token
+2025-08-31 13:19:40,341 - INFO - 🧟 Posting Zombie Antibodies [Titer] in Serum lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:19:44,213 - INFO - 🧟 ✅ SUCCESS: Zombie Antibodies [Titer] in Serum for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:22:44,123 - INFO - 🧟 Starting zombie outbreak population for patient cd00c381e91749898b2995381c8b13e9 - logging to zombie_tests.log
+2025-08-31 13:22:44,304 - INFO - Automatically retrieved bearer token
+2025-08-31 13:22:44,304 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:22:48,600 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:22:48,742 - INFO - Automatically retrieved bearer token
+2025-08-31 13:22:48,742 - INFO - 🧟 Posting Zombie Cure Effectiveness [Ratio] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:22:51,546 - INFO - 🧟 ✅ SUCCESS: Zombie Cure Effectiveness [Ratio] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:22:51,713 - INFO - Automatically retrieved bearer token
+2025-08-31 13:22:51,713 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:22:55,919 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:22:58,449 - INFO - 🧟 Starting zombie outbreak population for patient cd00c381e91749898b2995381c8b13e9 - logging to zombie_tests.log
+2025-08-31 13:22:58,594 - INFO - Automatically retrieved bearer token
+2025-08-31 13:22:58,594 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:23:02,701 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:23:02,837 - INFO - Automatically retrieved bearer token
+2025-08-31 13:23:02,838 - INFO - 🧟 Posting Zombie Cure Effectiveness [Ratio] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:23:06,404 - INFO - 🧟 ✅ SUCCESS: Zombie Cure Effectiveness [Ratio] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:23:06,536 - INFO - Automatically retrieved bearer token
+2025-08-31 13:23:06,536 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:23:10,440 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:23:31,806 - INFO - 🧟 Starting zombie outbreak population for patient cd00c381e91749898b2995381c8b13e9 - logging to zombie_tests.log
+2025-08-31 13:23:31,977 - INFO - Automatically retrieved bearer token
+2025-08-31 13:23:31,977 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:23:36,266 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:23:36,416 - INFO - Automatically retrieved bearer token
+2025-08-31 13:23:36,416 - INFO - 🧟 Posting Zombie Antibodies [Titer] in Serum lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:23:41,157 - INFO - 🧟 ✅ SUCCESS: Zombie Antibodies [Titer] in Serum for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:27:44,341 - INFO - 🧟 Starting zombie outbreak population for patient cd00c381e91749898b2995381c8b13e9 - logging to zombie_tests.log
+2025-08-31 13:27:44,555 - INFO - Automatically retrieved bearer token
+2025-08-31 13:27:44,555 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:27:49,205 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:27:49,379 - INFO - Automatically retrieved bearer token
+2025-08-31 13:27:49,380 - INFO - 🧟 Posting Zombie Antibodies [Titer] in Serum lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:27:53,776 - INFO - 🧟 ✅ SUCCESS: Zombie Antibodies [Titer] in Serum for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:33:41,138 - INFO - 🧟 Starting zombie outbreak population for patient cd00c381e91749898b2995381c8b13e9 - logging to zombie_tests.log
+2025-08-31 13:33:41,306 - INFO - Automatically retrieved bearer token
+2025-08-31 13:33:41,307 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:33:46,183 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:33:46,342 - INFO - Automatically retrieved bearer token
+2025-08-31 13:33:46,342 - INFO - 🧟 Posting Zombie Antibodies [Titer] in Serum lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:33:50,890 - INFO - 🧟 ✅ SUCCESS: Zombie Antibodies [Titer] in Serum for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:35:51,756 - INFO - 🧟 Starting zombie outbreak population for patient cd00c381e91749898b2995381c8b13e9 - logging to zombie_tests.log
+2025-08-31 13:35:52,018 - INFO - Automatically retrieved bearer token
+2025-08-31 13:35:52,018 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:35:57,093 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:35:57,245 - INFO - Automatically retrieved bearer token
+2025-08-31 13:35:57,245 - INFO - 🧟 Posting Zombie Antibodies [Titer] in Serum lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:36:02,380 - INFO - 🧟 ✅ SUCCESS: Zombie Antibodies [Titer] in Serum for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:51:42,274 - INFO - 🧟 Starting zombie outbreak population for patient cd00c381e91749898b2995381c8b13e9 - logging to zombie_tests.log
+2025-08-31 13:51:42,478 - INFO - Automatically retrieved bearer token
+2025-08-31 13:51:42,479 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:51:46,857 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:51:47,007 - INFO - Automatically retrieved bearer token
+2025-08-31 13:51:47,008 - INFO - 🧟 Posting Zombie Antibodies [Titer] in Serum lab report for patient cd00c381e91749898b2995381c8b13e9 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:51:51,211 - INFO - 🧟 ✅ SUCCESS: Zombie Antibodies [Titer] in Serum for patient cd00c381e91749898b2995381c8b13e9 created with ID: unknown
+2025-08-31 13:57:22,511 - INFO - 🧟 Starting zombie outbreak population for patient 018428a6775749d0ab02734ddec5f2e5 - logging to zombie_tests.log
+2025-08-31 13:57:22,516 - DEBUG - Starting new HTTPS connection (1): xpc-dev.canvasmedical.com:443
+2025-08-31 13:57:22,645 - DEBUG - https://xpc-dev.canvasmedical.com:443 "POST /auth/token/ HTTP/1.1" 200 None
+2025-08-31 13:57:22,647 - INFO - Automatically retrieved bearer token
+2025-08-31 13:57:22,647 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient 018428a6775749d0ab02734ddec5f2e5 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:57:22,648 - DEBUG - Request payload: {
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "labReport",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "LAB",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/018428a6775749d0ab02734ddec5f2e5",
+          "type": "Patient"
+        },
+        "presentedForm": [
+          {
+            "data": "8J+nnyBab21iaWUgTGFiIFJlcG9ydCAtIFpvbWJpZSBWaXJ1cyBSTkEgW1ByZXNlbmNlXSBpbiBCbG9vZA==",
+            "contentType": "application/pdf"
+          }
+        ],
+        "effectiveDateTime": "2025-08-29T13:57:22.512+00:00",
+        "code": {
+          "coding": []
+        }
+      }
+    },
+    {
+      "name": "labTestCollection",
+      "part": [
+        {
+          "name": "labTest",
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "99999-1",
+                  "display": "Zombie Virus RNA [Presence] in Blood"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-29T13:57:22.512+00:00",
+            "status": "final"
+          }
+        },
+        {
+          "name": "labValue",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "99999-1",
+                  "display": "Zombie Virus RNA [Presence] in Blood"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-29T13:57:22.512+00:00",
+            "valueString": "Detected"
+          }
+        }
+      ]
+    }
+  ]
+}
+2025-08-31 13:57:22,649 - DEBUG - Starting new HTTPS connection (1): fumage-xpc-dev.canvasmedical.com:443
+2025-08-31 13:57:26,860 - DEBUG - https://fumage-xpc-dev.canvasmedical.com:443 "POST /DiagnosticReport/$create-lab-report HTTP/1.1" 201 174
+2025-08-31 13:57:26,861 - DEBUG - Response for Zombie Virus RNA [Presence] in Blood: Status 201, Headers: {'Date': 'Sun, 31 Aug 2025 17:57:26 GMT', 'Content-Type': 'application/json', 'Content-Length': '174', 'Connection': 'keep-alive', 'Server': 'nginx', 'fumage-correlation-id': '1c32ef230c1b452981ad6277c15b1190', 'Strict-Transport-Security': 'max-age=31536000'}
+2025-08-31 13:57:26,862 - DEBUG - Response text: {"resourceType":"Parameters","parameter":[{"name":"return","valueReference":{"reference":"DiagnosticReport/4fb6f52a-9e5e-4180-b3af-464de9c1354c","type":"DiagnosticReport"}}]}
+2025-08-31 13:57:26,862 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient 018428a6775749d0ab02734ddec5f2e5 created with ID: unknown
+2025-08-31 13:57:26,867 - DEBUG - Starting new HTTPS connection (1): xpc-dev.canvasmedical.com:443
+2025-08-31 13:57:27,007 - DEBUG - https://xpc-dev.canvasmedical.com:443 "POST /auth/token/ HTTP/1.1" 200 None
+2025-08-31 13:57:27,010 - INFO - Automatically retrieved bearer token
+2025-08-31 13:57:27,010 - INFO - 🧟 Posting Zombie Antibodies [Titer] in Serum lab report for patient 018428a6775749d0ab02734ddec5f2e5 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:57:27,010 - DEBUG - Request payload: {
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "labReport",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "LAB",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/018428a6775749d0ab02734ddec5f2e5",
+          "type": "Patient"
+        },
+        "presentedForm": [
+          {
+            "data": "8J+nnyBab21iaWUgTGFiIFJlcG9ydCAtIFpvbWJpZSBBbnRpYm9kaWVzIFtUaXRlcl0gaW4gU2VydW0=",
+            "contentType": "application/pdf"
+          }
+        ],
+        "effectiveDateTime": "2025-08-30T01:57:22.512+00:00",
+        "code": {
+          "coding": []
+        }
+      }
+    },
+    {
+      "name": "labTestCollection",
+      "part": [
+        {
+          "name": "labTest",
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "99999-2",
+                  "display": "Zombie Antibodies [Titer] in Serum"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-30T01:57:22.512+00:00",
+            "status": "final"
+          }
+        },
+        {
+          "name": "labValue",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "99999-2",
+                  "display": "Zombie Antibodies [Titer] in Serum"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-30T01:57:22.512+00:00",
+            "valueString": "200"
+          }
+        }
+      ]
+    }
+  ]
+}
+2025-08-31 13:57:27,012 - DEBUG - Starting new HTTPS connection (1): fumage-xpc-dev.canvasmedical.com:443
+2025-08-31 13:57:30,984 - DEBUG - https://fumage-xpc-dev.canvasmedical.com:443 "POST /DiagnosticReport/$create-lab-report HTTP/1.1" 201 174
+2025-08-31 13:57:30,985 - DEBUG - Response for Zombie Antibodies [Titer] in Serum: Status 201, Headers: {'Date': 'Sun, 31 Aug 2025 17:57:30 GMT', 'Content-Type': 'application/json', 'Content-Length': '174', 'Connection': 'keep-alive', 'Server': 'nginx', 'fumage-correlation-id': '7d12dfdf77f24f55a6b6571f31f10851', 'Strict-Transport-Security': 'max-age=31536000'}
+2025-08-31 13:57:30,985 - DEBUG - Response text: {"resourceType":"Parameters","parameter":[{"name":"return","valueReference":{"reference":"DiagnosticReport/0e4ef65c-c7ab-48cc-a75d-4122a8501a53","type":"DiagnosticReport"}}]}
+2025-08-31 13:57:30,985 - INFO - 🧟 ✅ SUCCESS: Zombie Antibodies [Titer] in Serum for patient 018428a6775749d0ab02734ddec5f2e5 created with ID: unknown
+2025-08-31 13:57:57,464 - INFO - 🧟 Starting zombie outbreak population for patient 4fef70fbe8f145d2b6e0258888a9bfe1 - logging to zombie_tests.log
+2025-08-31 13:57:57,469 - DEBUG - Starting new HTTPS connection (1): xpc-dev.canvasmedical.com:443
+2025-08-31 13:57:57,608 - DEBUG - https://xpc-dev.canvasmedical.com:443 "POST /auth/token/ HTTP/1.1" 200 None
+2025-08-31 13:57:57,609 - INFO - Automatically retrieved bearer token
+2025-08-31 13:57:57,609 - INFO - 🧟 Posting Zombie Bite Infection Marker [Presence] in Wound lab report for patient 4fef70fbe8f145d2b6e0258888a9bfe1 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:57:57,609 - DEBUG - Request payload: {
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "labReport",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "LAB",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/4fef70fbe8f145d2b6e0258888a9bfe1",
+          "type": "Patient"
+        },
+        "presentedForm": [
+          {
+            "data": "8J+nnyBab21iaWUgTGFiIFJlcG9ydCAtIFpvbWJpZSBCaXRlIEluZmVjdGlvbiBNYXJrZXIgW1ByZXNlbmNlXSBpbiBXb3VuZA==",
+            "contentType": "application/pdf"
+          }
+        ],
+        "effectiveDateTime": "2025-08-30T13:57:57.465+00:00",
+        "code": {
+          "coding": []
+        }
+      }
+    },
+    {
+      "name": "labTestCollection",
+      "part": [
+        {
+          "name": "labTest",
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "99999-3",
+                  "display": "Zombie Bite Infection Marker [Presence] in Wound"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-30T13:57:57.465+00:00",
+            "status": "final"
+          }
+        },
+        {
+          "name": "labValue",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "99999-3",
+                  "display": "Zombie Bite Infection Marker [Presence] in Wound"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-30T13:57:57.465+00:00",
+            "valueString": "Infected"
+          }
+        }
+      ]
+    }
+  ]
+}
+2025-08-31 13:57:57,610 - DEBUG - Starting new HTTPS connection (1): fumage-xpc-dev.canvasmedical.com:443
+2025-08-31 13:58:01,636 - DEBUG - https://fumage-xpc-dev.canvasmedical.com:443 "POST /DiagnosticReport/$create-lab-report HTTP/1.1" 201 174
+2025-08-31 13:58:01,637 - DEBUG - Response for Zombie Bite Infection Marker [Presence] in Wound: Status 201, Headers: {'Date': 'Sun, 31 Aug 2025 17:58:01 GMT', 'Content-Type': 'application/json', 'Content-Length': '174', 'Connection': 'keep-alive', 'Server': 'nginx', 'fumage-correlation-id': 'd1bf3e4f75ab42ce950ee47b8b5f9284', 'Strict-Transport-Security': 'max-age=31536000'}
+2025-08-31 13:58:01,637 - DEBUG - Response text: {"resourceType":"Parameters","parameter":[{"name":"return","valueReference":{"reference":"DiagnosticReport/4d073b4f-bf70-4916-beeb-0381b183bb4d","type":"DiagnosticReport"}}]}
+2025-08-31 13:58:01,637 - INFO - 🧟 ✅ SUCCESS: Zombie Bite Infection Marker [Presence] in Wound for patient 4fef70fbe8f145d2b6e0258888a9bfe1 created with ID: unknown
+2025-08-31 13:58:01,639 - DEBUG - Starting new HTTPS connection (1): xpc-dev.canvasmedical.com:443
+2025-08-31 13:58:01,763 - DEBUG - https://xpc-dev.canvasmedical.com:443 "POST /auth/token/ HTTP/1.1" 200 None
+2025-08-31 13:58:01,764 - INFO - Automatically retrieved bearer token
+2025-08-31 13:58:01,764 - INFO - 🧟 Posting Zombie Virus RNA [Presence] in Blood lab report for patient 4fef70fbe8f145d2b6e0258888a9bfe1 to https://fumage-xpc-dev.canvasmedical.com/DiagnosticReport/$create-lab-report
+2025-08-31 13:58:01,764 - DEBUG - Request payload: {
+  "resourceType": "Parameters",
+  "parameter": [
+    {
+      "name": "labReport",
+      "resource": {
+        "resourceType": "DiagnosticReport",
+        "status": "final",
+        "category": [
+          {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+                "code": "LAB",
+                "display": "Laboratory"
+              }
+            ]
+          }
+        ],
+        "subject": {
+          "reference": "Patient/4fef70fbe8f145d2b6e0258888a9bfe1",
+          "type": "Patient"
+        },
+        "presentedForm": [
+          {
+            "data": "8J+nnyBab21iaWUgTGFiIFJlcG9ydCAtIFpvbWJpZSBWaXJ1cyBSTkEgW1ByZXNlbmNlXSBpbiBCbG9vZA==",
+            "contentType": "application/pdf"
+          }
+        ],
+        "effectiveDateTime": "2025-08-30T21:57:57.465+00:00",
+        "code": {
+          "coding": []
+        }
+      }
+    },
+    {
+      "name": "labTestCollection",
+      "part": [
+        {
+          "name": "labTest",
+          "resource": {
+            "resourceType": "Observation",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "99999-1",
+                  "display": "Zombie Virus RNA [Presence] in Blood"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-30T21:57:57.465+00:00",
+            "status": "final"
+          }
+        },
+        {
+          "name": "labValue",
+          "resource": {
+            "resourceType": "Observation",
+            "status": "final",
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "99999-1",
+                  "display": "Zombie Virus RNA [Presence] in Blood"
+                }
+              ]
+            },
+            "effectiveDateTime": "2025-08-30T21:57:57.465+00:00",
+            "valueString": "Detected"
+          }
+        }
+      ]
+    }
+  ]
+}
+2025-08-31 13:58:01,765 - DEBUG - Starting new HTTPS connection (1): fumage-xpc-dev.canvasmedical.com:443
+2025-08-31 13:58:06,115 - DEBUG - https://fumage-xpc-dev.canvasmedical.com:443 "POST /DiagnosticReport/$create-lab-report HTTP/1.1" 201 174
+2025-08-31 13:58:06,116 - DEBUG - Response for Zombie Virus RNA [Presence] in Blood: Status 201, Headers: {'Date': 'Sun, 31 Aug 2025 17:58:06 GMT', 'Content-Type': 'application/json', 'Content-Length': '174', 'Connection': 'keep-alive', 'Server': 'nginx', 'fumage-correlation-id': '3bea795d44534165abf45ae78df6b437', 'Strict-Transport-Security': 'max-age=31536000'}
+2025-08-31 13:58:06,116 - DEBUG - Response text: {"resourceType":"Parameters","parameter":[{"name":"return","valueReference":{"reference":"DiagnosticReport/a2467652-bf07-4b8e-8666-02eb3a6728e7","type":"DiagnosticReport"}}]}
+2025-08-31 13:58:06,117 - INFO - 🧟 ✅ SUCCESS: Zombie Virus RNA [Presence] in Blood for patient 4fef70fbe8f145d2b6e0258888a9bfe1 created with ID: unknown
